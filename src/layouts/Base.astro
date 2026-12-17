@@ -162,11 +162,11 @@ const logoHref = isHome ? '#top' : home;
 <script is:inline src="/assets/js/analytics.js"></script>
 <script is:inline src="/assets/js/cookie.js"></script>
 <script is:inline src="/assets/js/form.js"></script>
-<script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-<script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-{!isHome && <script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>}
-<script is:inline src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script is:inline src="/assets/vendor/gsap.min.js"></script>
+<script is:inline src="/assets/vendor/ScrollTrigger.min.js"></script>
+{!isHome && <script is:inline src="/assets/vendor/SplitText.min.js"></script>}
+<script is:inline src="/assets/vendor/lenis.min.js"></script>
 <slot name="scripts" />
-{isHome ? <script is:inline src={`/assets/js/home.js?v=${Date.now()}`}></script> : <script is:inline src={`/assets/js/site.js?v=${Date.now()}`}></script>}
+{isHome ? <script is:inline src={`/assets/js/home.js${IS_PRODUCTION ? "" : "?v=" + Date.now()}`}></script> : <script is:inline src={`/assets/js/site.js${IS_PRODUCTION ? "" : "?v=" + Date.now()}`}></script>}
 </body>
 </html>

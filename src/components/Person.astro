@@ -1,8 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import TeamStrip from './TeamStrip.astro';
-import { getContent, t, imgSrc } from '../lib/content';
-import { pageUrl, personUrl, linkHref, type Lang } from '../lib/routes';
+import { getContent, t, imgSrc, pic } from '../lib/content';
+import { pageUrl, personUrl, linkHref, serviceUrl, type Lang } from '../lib/routes';
+import { abs } from '../lib/env';
+import { SEO, seoUi, byId, isTodo, showTodo } from '../lib/seo';
 import { ptHtml } from '../lib/render';
 const { lang, person: p } = Astro.props as { lang: Lang; person: any };
 const c = await getContent();
@@ -10,14 +12,21 @@ const S = c.settings;
 const x = (v: any) => t(v, lang);
 const cur = (k: string) => x(S.cursor[k]);
 const others = c.people.filter((o: any) => o._id !== p._id);
+const u = seoUi(lang);
+const myServices = c.services.filter((s: any) => s.consultants.some((r: any) => r._ref === p._id)).map((s: any) => byId(s._id)).filter(Boolean);
+const linkedin = (p.contact || []).find((r: any) => /linkedin\.com/.test(r.url || ''));
+const sectors = SEO.people?.[p.slug.current]?.sectors;
+const crumbs = [{ name: x(S.ui.crumbHome), url: pageUrl(lang, 'home') }, { name: x(S.ui.crumbAbout), url: pageUrl(lang, 'about') }, { name: x(p.name), url: personUrl(lang, p.slug.current) }];
+const person = { '@type': 'Person', '@id': abs(personUrl(lang, p.slug.current)) + '#person', name: x(p.name), jobTitle: x(p.teamRole), url: abs(personUrl(lang, p.slug.current)), image: abs(imgSrc(p.image)),
+  worksFor: { '@id': abs('/').replace(/\/$/, '') + '/#organization' }, ...(linkedin ? { sameAs: [linkedin.url] } : {}) };
 const seo = { title: x(p.seo?.title), description: x(p.seo?.description) };
 ---
-<Base lang={lang} kind="inner" page="about" current="about" seo={{ title: seo.title ?? `${x(p.name)} – Firstrate`, description: seo.description }} altUrls={{ no: personUrl('no', p.slug.current), en: personUrl('en', p.slug.current) }}>
+<Base lang={lang} kind="inner" page="about" current="about" seo={{ title: seo.title ?? `${x(p.name)} – Firstrate`, description: seo.description }} altUrls={{ no: personUrl('no', p.slug.current), en: personUrl('en', p.slug.current) }} crumbs={crumbs} schema={[person]}>
 <main id="main">
 <span id="top"></span>
 
 <section class="pf">
-  <figure class="pf__img" data-reveal><img src={imgSrc(p.image)} alt={x(p.image.alt)}></figure>
+  <figure class="pf__img" data-reveal><img {...pic(p.image, '(max-width: 900px) 100vw, 45vw')} alt={x(p.image.alt)}></figure>
   <div>
     <p class="ph__crumbs"><a href={pageUrl(lang, 'home')}>{x(S.ui.crumbHome)}</a> / <a href={pageUrl(lang, 'about')}>{x(S.ui.crumbAbout)}</a> / {x(p.name)}</p>
     <p class="pf__role" style="margin-top:1.375rem">{x(p.profileRole)}</p>
@@ -26,6 +35,12 @@ const seo = { title: x(p.seo?.title), description: x(p.seo?.description) };
     <p class="svc__sub">{x(p.areasHeading)}</p>
     <ul class="pf__areas">{x(p.areas).map((a: string) => <li>{a}</li>)}</ul>
     {p.buttons && <p style="margin-top:1.75rem" set:html={p.buttons.map((b: any) => `<a href="${linkHref(lang, b)}" class="btn btn--${b.variant}" data-cursor="${x(b.cursor)}" style="margin-top:0${b.variant === 'white' ? ';border:1px solid var(--line)' : ''}">${x(b.label)}</a>`).join(' ')}></p>}
+    <div class="pf__meta">
+      {myServices.length > 0 && <Fragment><h2>{u.personServices}</h2><ul>{myServices.map((s: any) => <li><a href={serviceUrl(lang, s.slug[lang])}>{s.title[lang]}</a></li>)}</ul></Fragment>}
+      {sectors && <Fragment><h2>{u.personSectors}</h2><ul><li><span>{sectors[lang]}</span></li></ul></Fragment>}
+      {showTodo && !sectors && <Fragment><h2>{u.personSectors}</h2><p class="todo"><mark>TODO(client): sectors for {x(p.name)}</mark></p></Fragment>}
+      {showTodo && !linkedin && <p class="todo"><mark>TODO(client): LinkedIn URL for {x(p.name)}</mark></p>}
+    </div>
     <p class="svc__sub">{x(p.contactHeading)}</p>
     <dl class="pf__contact">
       {p.contact.map((r: any) => <div><dt>{x(r.label)}</dt><dd><a href={linkHref(lang, r)} target={r.blank ? '_blank' : undefined} rel={r.blank ? 'noopener' : undefined}>{x(r.text)}</a></dd></div>)}

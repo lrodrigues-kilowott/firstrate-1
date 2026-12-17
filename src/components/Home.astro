@@ -1,6 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getContent, t, imgSrc } from '../lib/content';
+import Facts from './Facts.astro';
+import OfficeSections from './OfficeSections.astro';
+import { serviceDocs, seoUi } from '../lib/seo';
+
+import { getContent, t, imgSrc, pic } from '../lib/content';
 import { pageUrl, linkHref, personUrl, type Lang } from '../lib/routes';
 import { words } from '../lib/render';
 import frags from '../lib/frags.json';
@@ -19,13 +23,14 @@ const i18n = JSON.stringify({ phases, q: x(H.q) });
 const fa = (a: any, label?: string) => linkHref(lang, a, c.articles);
 const logos = S.logos;
 ---
-<Base lang={lang} kind="home" page="home" seo={{ title: x(H.seo.title), description: x(H.seo.description) }} altUrls={{ no: pageUrl('no', 'home'), en: pageUrl('en', 'home') }}>
+<Base lang={lang} kind="home" page="home" seo={{ title: x(H.seo.title), description: x(H.seo.description) }} altUrls={{ no: pageUrl('no', 'home'), en: pageUrl('en', 'home') }} offices>
+<Fragment slot="head"><link rel="preload" as="image" href={`${H.hero.video}-poster.webp`} type="image/webp" fetchpriority="high"></Fragment>
 <main id="main">
 
 <section class="intro" id="top">
   <div class="intro__stage">
     <div class="tunnel">
-      <div class="tunnel__space">{H.tunnel.images.map((im: any) => <figure class="tn"><img src={imgSrc(im)} alt={x(im.alt)} loading="eager" decoding="async"></figure>)}
+      <div class="tunnel__space">{H.tunnel.images.map((im: any) => <figure class="tn"><img {...pic(im, '(max-width: 900px) 70vw, 30vw')} alt={x(im.alt)} loading="eager" decoding="async"></figure>)}
       <div class="tunnel__copy">
         <p class="tunnel__label"><Fragment set:html={frags.tunnelLabel} />{x(H.tunnel.label)}</p>
         <p class="tunnel__text">{x(H.tunnel.text)}</p>
@@ -34,7 +39,7 @@ const logos = S.logos;
       </div>
     </div>
     <div class="hero2">
-      <div class="hero2__bg"><video autoplay muted loop playsinline preload="auto" src={H.hero.video}></video></div>
+      <div class="hero2__bg"><video autoplay muted loop playsinline preload="metadata" poster={`${H.hero.video}-poster.webp`} width="1280" height="720"><source src={`${H.hero.video}.webm`} type="video/webm"><source src={`${H.hero.video}.mp4`} type="video/mp4"></video></div>
       <div class="hero2__content">
         <h1 class="hero2__title">{x(H.hero.lines).map((l: string) => <span class="hero2__l"><span>{l}</span></span>)}</h1>
         <p class="hero2__sub">{x(H.hero.sub)}</p>
@@ -45,7 +50,7 @@ const logos = S.logos;
 
 <div class="logos-strip wrap">
   <p>{x(H.trustedBy)}</p>
-  <div class="logos-strip__row"><div class="logos-strip__track">{logos.map((l: any) => <img src={imgSrc(l)} alt={x(l.alt)}>)}<span style="display:contents" aria-hidden="true">{logos.map((l: any) => <img src={imgSrc(l)} alt="">)}</span></div></div>
+  <div class="logos-strip__row"><div class="logos-strip__track">{logos.map((l: any) => <img {...pic(l)} alt={x(l.alt) + " logo"}>)}</div></div>
 </div>
 
 <section class="promise" id="services" aria-labelledby="promise-title">
@@ -101,7 +106,7 @@ const logos = S.logos;
           <a href={fa(acts[2])} class="act__link" data-service={acts[2].service} data-cursor={x(acts[2].cursor)}>{x(acts[2].linkLabel)}</a>
         </div>
         <div class="act__viz">
-          <div class="fan">{acts[2].cards.map((cd: any) => <figure class="fan__card"><img src={imgSrc(cd.image)} alt={x(cd.image.alt)} loading="lazy"><figcaption><span>{cd.n}</span>{x(cd.caption)}</figcaption></figure>)}</div>
+          <div class="fan">{acts[2].cards.map((cd: any) => <figure class="fan__card"><img {...pic(cd.image, '(max-width: 900px) 33vw, 28vw')} alt={x(cd.image.alt)} loading="lazy"><figcaption><span>{cd.n}</span>{x(cd.caption)}</figcaption></figure>)}</div>
         </div>
       </article>
     </div>
@@ -128,12 +133,12 @@ const logos = S.logos;
     </div>
     <div class="mf-notes" aria-hidden="true">{H.match.notes.map((n: any) => <div class="nt"><span class="nt__icon" set:html={frags.ntIcon}></span><div class="nt__body"><p class="nt__top"><b>Firstrate</b><span>{lang === 'no' ? 'nå' : 'now'}</span></p><p class="nt__t">{x(n.title)}</p><p class="nt__m">{x(n.text)}</p></div></div>)}</div>
     <figure class="mf-photo" aria-hidden="true">
-      <img src={imgSrc(H.match.photo.image)} alt="" loading="lazy">
+      <img {...pic(H.match.photo.image, '100vw')} alt="" loading="lazy">
       <figcaption>{x(H.match.photo.lines)[0]}<br><span>{x(H.match.photo.lines)[1]}</span></figcaption>
     </figure>
     <div class="mf-end">
       <div class="mf-mark" set:html={frags.mfMark}></div>
-      <img class="mf-word" src="/assets/img/logo-white.webp" alt="Firstrate">
+      <img class="mf-word" src="/assets/img/logo-white.webp" width="1000" height="275" alt="Firstrate">
       <a href="#contact" class="btn btn--white mf-cta" data-service={H.match.ctaService} data-cursor={cur('talk')}>{x(H.match.ctaLabel)}</a>
     </div>
   </div>
@@ -145,7 +150,7 @@ const logos = S.logos;
     <div class="moments__grid">
       <div class="moments__listwrap"><ol class="moments__list">{x(H.moments.list).map((l: string) => <li>{l}</li>)}</ol></div>
       <div class="moments__media"><div class="moments__col">
-        {H.moments.media.map((m: any) => <figure>{m.video ? <video class="lazyvid" autoplay muted loop playsinline preload="none" data-src={m.video}></video> : <img src={imgSrc(m.image)} alt="" loading="lazy">}<figcaption>{x(m.caption)}</figcaption></figure>)}
+        {H.moments.media.map((m: any) => <figure>{m.video ? <video class="lazyvid" autoplay muted loop playsinline preload="none" data-src={m.video}></video> : <img {...pic(m.image, '(max-width: 900px) 100vw, 33vw')} alt="" loading="lazy">}<figcaption>{x(m.caption)}</figcaption></figure>)}
       </div></div>
     </div>
   </div>
@@ -157,7 +162,7 @@ const logos = S.logos;
     <div class="people__nav"><span class="people__count"><b>01</b> / {num(c.people.length - 1)}</span><span class="people__bar"><i></i></span></div>
   </div>
   <div class="people__track" data-cursor={cur('drag')}>
-    {c.people.map((p: any, i: number) => <article class="person"><div class="person__img"><img src={imgSrc(p.image)} alt={x(p.image.alt)} loading="lazy"></div><span class="person__n">{num(i)}</span>{p.hasPage ? <h3><a href={personUrl(lang, p.slug.current)} style="text-decoration:none">{x(p.name)}</a></h3> : <h3>{x(p.name)}</h3>}<p>{x(p.homeRole)}</p>{p.homeCta === 'email' ? <a href={`mailto:${p.email}`}>{x(p.homeCtaLabel)}</a> : <a href={personUrl(lang, p.slug.current)}>{x(p.homeCtaLabel)}</a>}</article>)}
+    {c.people.map((p: any, i: number) => <article class="person"><div class="person__img"><img {...pic(p.image, '(max-width: 900px) 70vw, 22vw')} alt={x(p.image.alt)} loading="lazy"></div><span class="person__n">{num(i)}</span>{p.hasPage ? <h3><a href={personUrl(lang, p.slug.current)} style="text-decoration:none">{x(p.name)}</a></h3> : <h3>{x(p.name)}</h3>}<p>{x(p.homeRole)}</p>{p.homeCta === 'email' ? <a href={`mailto:${p.email}`}>{x(p.homeCtaLabel)}</a> : <a href={personUrl(lang, p.slug.current)}>{x(p.homeCtaLabel)}</a>}</article>)}
   </div>
 </section>
 
@@ -166,6 +171,8 @@ const logos = S.logos;
 <a class="marquee" href="#contact" data-cursor={cur('talk')} aria-label={x(H.marquee.aria)}>
   <div class="marquee__row">{[0, 1, 0, 1, 0, 1].map(i => <span>{x(H.marquee.phrases)[i]}</span>)}</div>
 </a>
+
+<Facts lang={lang} />
 
 <section class="contact" id="contact">
   <div class="contact__box"><span class="notch" aria-hidden="true"></span>
@@ -187,6 +194,8 @@ const logos = S.logos;
         <label class="field"><span>{x(H.contact.fEmail)}</span><input name="email" type="email" autocomplete="email" required></label>
         <label class="field"><span>{x(H.contact.fPhone)}</span><input name="phone" type="tel" autocomplete="tel"></label>
       </div>
+      <fieldset class="interest"><legend>{seoUi(lang).formInterest}</legend><div class="interest__list">{serviceDocs.map((s: any) => <label><input type="checkbox" name="interest" value={s.slug.no}><span>{s.title[lang]}</span></label>)}<label><input type="checkbox" name="interest" value="annet"><span>{seoUi(lang).formInterestOther}</span></label></div></fieldset>
+
       <label class="field"><span>{x(H.contact.fMessage)}</span><textarea name="msg" rows="3"></textarea></label>
       <div class="form__send">
         <button class="btn btn--white" type="submit" data-cursor={cur('send')}>{x(H.contact.send)}</button>

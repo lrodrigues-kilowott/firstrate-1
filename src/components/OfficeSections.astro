@@ -1,0 +1,31 @@
+---
+// C4: one section per office, with unique text, address, advisers based there and sectors.
+import { getContent, t } from '../lib/content';
+import { personUrl, type Lang } from '../lib/routes';
+import { SEO, seoUi, isTodo, showTodo } from '../lib/seo';
+const { lang } = Astro.props as { lang: Lang };
+const c = await getContent();
+const u = seoUi(lang);
+const offices = SEO.offices.map((o: any) => {
+  const site = c.settings.offices.find((s: any) => s.city === o.city);
+  return { ...o, company: site?.company, street: site?.street, people: o.advisers.map((s: string) => c.people.find((p: any) => p.slug.current === s)).filter(Boolean) };
+});
+---
+<section class="fr-offices" id="kontorer" aria-labelledby="offices-h">
+  <p class="kicker">{u.officesKicker}</p>
+  <h2 class="h-l" id="offices-h">{u.officesHeading}</h2>
+  <div class="fr-offices__grid">
+    {offices.map((o: any) => (
+      <article class="fr-office" id={`kontor-${o.slug}`}>
+        <h3>{o.city}</h3>
+        <p>{o.text[lang]}</p>
+        <dl>
+          <dt>{u.officeAddress}</dt><dd>{o.company}<br>{o.street}</dd>
+          <dt>{u.officeAdvisers}</dt><dd>{o.people.map((p: any) => <a href={personUrl(lang, p.slug.current)}>{t(p.name, lang)}</a>)}</dd>
+          {showTodo && isTodo(o.sectors[lang]) && <Fragment><dt>{u.officeSectors}</dt><dd><mark class="todo">{o.sectors[lang]}</mark></dd></Fragment>}
+          {!isTodo(o.sectors[lang]) && <Fragment><dt>{u.officeSectors}</dt><dd>{o.sectors[lang]}</dd></Fragment>}
+        </dl>
+      </article>
+    ))}
+  </div>
+</section>

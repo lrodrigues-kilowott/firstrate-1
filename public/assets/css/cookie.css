@@ -5,3 +5,6 @@
 .cookie button{font:inherit;font-weight:500;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:62rem;padding:.55rem 1.1rem;cursor:pointer}
 .cookie button[data-cookie=accept]{background:#fff;color:var(--forest,#003328);border-color:#fff}
 @media(max-width:900px){.cookie{bottom:4.5rem}}
+
+/* images carry width/height attributes: keep their aspect ratio when CSS only constrains the width */
+:where(img[width][height]){height:auto}

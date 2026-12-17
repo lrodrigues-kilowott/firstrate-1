@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import { getContent, t, pic } from '../lib/content';
+import { pageUrl, personUrl, serviceUrl, type Lang } from '../lib/routes';
+import { ptHtml } from '../lib/render';
+import { abs } from '../lib/env';
+import { byId, seoUi, isTodo, showTodo } from '../lib/seo';
+const { lang, svc } = Astro.props as { lang: Lang; svc: any };
+const c = await getContent();
+const S = c.settings;
+const doc = c.services.find((s: any) => s._id === svc.id);
+const u = seoUi(lang);
+const x = (v: any) => t(v, lang);
+const cur = (k: string) => x(S.cursor[k]);
+const crumbHome = x(S.ui.crumbHome);
+const title = svc.title[lang];
+const pt = (b: any) => ptHtml(x(b), lang, c.articles);
+const inc = (s: any) => s.includes.map((i: any) => i.title ? `<li><b>${x(i.title)}</b>${x(i.text)}</li>` : `<li>${x(i.text)}</li>`).join('');
+const advisers = doc.consultants.map((r: any) => c.person(r)).filter(Boolean);
+const related = svc.related.map((id: string) => byId(id));
+const url = (l: Lang) => serviceUrl(l, svc.slug[l]);
+const crumbs = [{ name: crumbHome, url: pageUrl(lang, 'home') }, { name: u.breadcrumbServices, url: pageUrl(lang, 'services') }, { name: title, url: url(lang) }];
+const faqs = svc.faqs.map((f: any) => ({ q: f.q[lang], a: f.a[lang], todo: f.todo }));
+const schema = [
+  { '@type': 'Service', '@id': abs(url(lang)) + '#service', name: title, serviceType: svc.title[lang], description: svc.seoDesc[lang], url: abs(url(lang)), inLanguage: lang === 'no' ? 'nb-NO' : 'en',
+    provider: { '@id': abs('/') .replace(/\/$/, '') + '/#organization' }, areaServed: { '@type': 'Country', name: 'Norway' } },
+  { '@type': 'FAQPage', mainEntity: faqs.map((f: any) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base lang={lang} kind="inner" page="services" current="services" seo={{ title: svc.seoTitle[lang], description: svc.seoDesc[lang] }} altUrls={{ no: url('no'), en: url('en') }} crumbs={crumbs} schema={schema}>
+<main id="main">
+<span id="top"></span>
+
+<section class="ph">
+  <p class="kicker">{x(S.ui.navServicesLabel)}</p>
+  <h1 class="h-xl ph__h" data-split>{title}</h1>
+  <div class="ph__row"><nav class="ph__crumbs" aria-label="Breadcrumb"><a href={pageUrl(lang, 'home')}>{crumbHome}</a> / <a href={pageUrl(lang, 'services')}>{u.breadcrumbServices}</a> / <span aria-current="page">{title}</span></nav></div>
+</section>
+<figure class="ph__media"><img {...pic(doc.image, '100vw')} alt={x(doc.image.alt)}></figure>
+
+<section class="sec">
+  <div class="svc-wrap svc-wrap--one">
+    <div>
+      <article class="svc">
+        <p class="answer lead" data-answer>{svc.answer[lang]}</p>
+        <div class="svc__intro body" set:html={pt(doc.intro)}></div>
+        <h2 class="svc__sub svc__sub--h">{x(doc.includesHeading)}</h2>
+        <ul class={doc.plain ? 'incl incl--plain' : 'incl'} set:html={inc(doc)}></ul>
+        {doc.afterIncludes && <p class="body" style="margin-top:1.125rem" set:html={ptHtml(x(doc.afterIncludes), lang, c.articles).replace(/^<p>|<\/p>$/g, '')}></p>}
+        {doc.sub && <Fragment>
+          <h2 class="svc__sub svc__sub--h">{x(doc.sub.heading)}</h2>
+          <div class="svc__intro body" set:html={pt(doc.sub.body)}></div>
+          <h3 class="svc__sub svc__sub--h">{x(doc.sub.listHeading)}</h3>
+          <ul class="incl incl--plain">{doc.sub.items.map((i: any) => <li>{x(i)}</li>)}</ul>
+        </Fragment>}
+
+        <h2 class="svc__sub svc__sub--h">{u.advisersHeading}</h2>
+        <div class="cons">{advisers.map((p: any) => p.hasPage ? <a href={personUrl(lang, p.slug.current)} data-cursor={cur('profile')}><img {...pic(p.image, '64px')} alt="">{x(p.name)}</a> : <span><img {...pic(p.image, '64px')} alt="">{x(p.name)}</span>)}</div>
+
+        <section class="faq" aria-labelledby="faq-h">
+          <h2 class="h-l" id="faq-h">{u.faqHeading}</h2>
+          {faqs.map((f: any) => (
+            <div class="faq__item">
+              <h3>{f.q}</h3>
+              <p>{f.a}</p>
+              {showTodo && isTodo(f.todo) && <p class="todo"><mark>{f.todo}</mark></p>}
+            </div>
+          ))}
+        </section>
+
+        <section class="svc-cta" aria-labelledby="cta-h">
+          <h2 class="h-l" id="cta-h">{u.ctaHeading}</h2>
+          <p class="body">{u.ctaText}</p>
+          <a href={pageUrl(lang, 'contact')} class="btn btn--dark" data-cursor={cur('contact')}>{u.ctaButton}</a>
+        </section>
+
+        <h2 class="svc__sub svc__sub--h">{u.relatedHeading}</h2>
+        <ul class="related">{related.map((r: any) => <li><a href={serviceUrl(lang, r.slug[lang])}>{r.title[lang]}</a></li>)}</ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+</Base>

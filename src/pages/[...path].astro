@@ -7,8 +7,10 @@ import Article from '../components/Article.astro';
 import Contact from '../components/Contact.astro';
 import Privacy from '../components/Privacy.astro';
 import Person from '../components/Person.astro';
+import ServicePage from '../components/ServicePage.astro';
+import { serviceDocs } from '../lib/seo';
 import { getContent } from '../lib/content';
-import { PAGE_PATHS, LANGS, pageUrl, personUrl, articleUrl } from '../lib/routes';
+import { PAGE_PATHS, LANGS, pageUrl, personUrl, articleUrl, serviceUrl } from '../lib/routes';
 
 export async function getStaticPaths() {
   const c = await getContent();
@@ -17,11 +19,12 @@ export async function getStaticPaths() {
   for (const lang of LANGS) {
     for (const key of Object.keys(PAGE_PATHS)) out.push({ params: { path: strip(pageUrl(lang, key)) }, props: { lang, kind: key } });
     for (const p of c.people) if (p.hasPage?.[lang] ?? p.hasPage) out.push({ params: { path: strip(personUrl(lang, p.slug.current)) }, props: { lang, kind: 'person', person: p } });
+    for (const s of serviceDocs) out.push({ params: { path: strip(serviceUrl(lang, s.slug[lang])) }, props: { lang, kind: 'service', svc: s } });
     for (const a of c.articles) out.push({ params: { path: strip(articleUrl(lang, a)) }, props: { lang, kind: 'article', article: a } });
   }
   return out;
 }
-const { lang, kind, person, article } = Astro.props as any;
+const { lang, kind, person, article, svc } = Astro.props as any;
 ---
 {kind === 'home' && <Home lang={lang} />}
 {kind === 'services' && <Services lang={lang} />}
@@ -30,4 +33,5 @@ const { lang, kind, person, article } = Astro.props as any;
 {kind === 'contact' && <Contact lang={lang} />}
 {kind === 'privacy' && <Privacy lang={lang} />}
 {kind === 'person' && <Person lang={lang} person={person} />}
+{kind === 'service' && <ServicePage lang={lang} svc={svc} />}
 {kind === 'article' && <Article lang={lang} article={article} />}

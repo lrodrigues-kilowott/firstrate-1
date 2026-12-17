@@ -26,3 +26,6 @@ export function linkHref(lang: Lang, o: any, articles: any[] = []): string {
   if (o.anchor) return '#' + o.anchor;
   return '#';
 }
+
+/** one page per service: /tjenester/<slug>/ and /en/services/<slug>/ */
+export const serviceUrl = (lang: Lang, slug: string) => `${pageUrl(lang, 'services')}${slug}/`;

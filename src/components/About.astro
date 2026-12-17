@@ -1,17 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
+import Facts from './Facts.astro';
+import OfficeSections from './OfficeSections.astro';
+import { serviceDocs, seoUi } from '../lib/seo';
+
 import TeamStrip from './TeamStrip.astro';
-import { getContent, t, imgSrc } from '../lib/content';
+import { getContent, t, imgSrc, pic } from '../lib/content';
 import { pageUrl, type Lang } from '../lib/routes';
 import frags from '../lib/frags.json';
 const { lang } = Astro.props as { lang: Lang };
 const c = await getContent();
+const crumbs = [{ name: t(c.settings.ui.crumbHome, lang), url: pageUrl(lang, 'home') }, { name: t(c.about.crumb ?? c.about.title, lang), url: pageUrl(lang, 'about') }];
 const S = c.settings, P = c.about;
 const x = (v: any) => t(v, lang);
 const cur = (k: string) => x(S.cursor[k]);
 const num = (i: number) => String(i + 1).padStart(2, '0');
 ---
-<Base lang={lang} kind="inner" page="about" current="about" seo={{ title: x(P.seo.title), description: x(P.seo.description) }} altUrls={{ no: pageUrl('no', 'about'), en: pageUrl('en', 'about') }}>
+<Base lang={lang} kind="inner" page="about" current="about" seo={{ title: x(P.seo.title), description: x(P.seo.description) }} altUrls={{ no: pageUrl('no', 'about'), en: pageUrl('en', 'about') }} crumbs={crumbs} offices>
 <main id="main">
 <span id="top"></span>
 
@@ -20,7 +25,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
   <h1 class="h-xl ph__h" data-split>{x(P.title)}</h1>
   <div class="ph__row"><p class="ph__crumbs"><a href={pageUrl(lang, 'home')}>{x(S.ui.crumbHome)}</a> / {x(P.crumb)}</p></div>
 </section>
-<figure class="ph__media"><img src={imgSrc(P.heroImage)} alt={x(P.heroImage.alt)} style={`object-position:${P.heroImage.objectPosition}`}></figure>
+<figure class="ph__media"><img {...pic(P.heroImage, '100vw')} alt={x(P.heroImage.alt)} style={`object-position:${P.heroImage.objectPosition}`}></figure>
 
 <section class="sec">
   <div class="ed">
@@ -38,6 +43,9 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
   <div class="offices">{S.offices.map((o: any, i: number) => <div class="office"><span class="office__n">{num(i)}</span><div><p class="office__city">{o.city}</p><p class="office__addr">{o.company}<br>{o.street}</p></div></div>)}</div>
   <div class="team"><TeamStrip lang={lang} people={[...c.people].sort((a: any, b: any) => a.teamOrder - b.teamOrder)} cursorRead={cur('readMore')} /></div>
 </section>
+
+<Facts lang={lang} />
+<OfficeSections lang={lang} />
 
 <section class="panel-dark dark">
   <Fragment set:html={frags.quote} />

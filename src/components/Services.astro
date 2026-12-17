@@ -1,10 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getContent, t, imgSrc } from '../lib/content';
+import { getContent, t, imgSrc, pic } from '../lib/content';
 import { pageUrl, linkHref, personUrl, type Lang } from '../lib/routes';
 import { ptHtml } from '../lib/render';
+import { serviceUrl } from '../lib/routes';
+import { byId, seoUi } from '../lib/seo';
 const { lang } = Astro.props as { lang: Lang };
+const u = seoUi(lang);
 const c = await getContent();
+const crumbs = [{ name: t(c.settings.ui.crumbHome, lang), url: pageUrl(lang, 'home') }, { name: t(c.servicesPage.crumb, lang), url: pageUrl(lang, 'services') }];
 const S = c.settings, P = c.servicesPage;
 const x = (v: any) => t(v, lang);
 const cur = (k: string) => x(S.cursor[k]);
@@ -13,7 +17,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
 const crumbHome = x(S.ui.crumbHome);
 const inc = (s: any) => s.includes.map((i: any) => i.title ? `<li><b>${x(i.title)}</b>${x(i.text)}</li>` : `<li>${x(i.text)}</li>`).join('');
 ---
-<Base lang={lang} kind="inner" page="services" current="services" seo={{ title: x(P.seo.title), description: x(P.seo.description) }} altUrls={{ no: pageUrl('no', 'services'), en: pageUrl('en', 'services') }}>
+<Base lang={lang} kind="inner" page="services" current="services" seo={{ title: x(P.seo.title), description: x(P.seo.description) }} altUrls={{ no: pageUrl('no', 'services'), en: pageUrl('en', 'services') }} crumbs={crumbs}>
 <main id="main">
 <span id="top"></span>
 
@@ -22,7 +26,7 @@ const inc = (s: any) => s.includes.map((i: any) => i.title ? `<li><b>${x(i.title
   <h1 class="h-xl ph__h" data-split>{x(P.title)}</h1>
   <div class="ph__row"><p class="ph__crumbs"><a href={pageUrl(lang, 'home')}>{crumbHome}</a> / {x(P.crumb)}</p></div>
 </section>
-<figure class="ph__media"><img src={imgSrc(P.heroImage)} alt={x(P.heroImage.alt)}></figure>
+<figure class="ph__media"><img {...pic(P.heroImage, '100vw')} alt={x(P.heroImage.alt)}></figure>
 
 <section class="chain" aria-label={x(P.chain.kicker)}>
   <p class="kicker">{x(P.chain.kicker)}</p>
@@ -38,8 +42,9 @@ const inc = (s: any) => s.includes.map((i: any) => i.title ? `<li><b>${x(i.title
   {c.services.map((s: any, i: number) => (
   <article class="svc" id={s.anchor}>
     <div class="svc__head"><span class="svc__n">{num(i)}</span><h2 class="h-l" data-split>{x(s.title)}</h2></div>
-    <figure class="svc__img" data-reveal><img src={imgSrc(s.image)} alt={x(s.image.alt)} loading="lazy"></figure>
+    <figure class="svc__img" data-reveal><img {...pic(s.image, '(max-width: 900px) 100vw, 50vw')} alt={x(s.image.alt)} loading="lazy"></figure>
     <div class="svc__intro body" set:html={pt(s.intro)}></div>
+    {byId(s._id) && <a class="svc__more" href={serviceUrl(lang, byId(s._id).slug[lang])}>{u.readMore} →</a>}
     <p class="svc__sub">{x(s.includesHeading)}</p>
     <ul class={s.plain ? 'incl incl--plain' : 'incl'} set:html={inc(s)}></ul>
     {s.afterIncludes && <p class="body" style="margin-top:1.125rem" set:html={ptHtml(x(s.afterIncludes), lang, c.articles).replace(/^<p>|<\/p>$/g, '')}></p>}
@@ -50,7 +55,7 @@ const inc = (s: any) => s.includes.map((i: any) => i.title ? `<li><b>${x(i.title
       <ul class="incl incl--plain">{s.sub.items.map((i: any) => <li>{x(i)}</li>)}</ul>
     </Fragment>}
     <p class="svc__sub">{x(s.consultantsHeading)}</p>
-    <div class="cons">{s.consultants.map((r: any) => { const p = c.person(r); return p.hasPage ? <a href={personUrl(lang, p.slug.current)} data-cursor={cur('profile')}><img src={imgSrc(p.image)} alt="">{x(p.name)}</a> : <span><img src={imgSrc(p.image)} alt="">{x(p.name)}</span>; })}</div>
+    <div class="cons">{s.consultants.map((r: any) => { const p = c.person(r); return p.hasPage ? <a href={personUrl(lang, p.slug.current)} data-cursor={cur('profile')}><img {...pic(p.image, '64px')} alt="">{x(p.name)}</a> : <span><img {...pic(p.image, '64px')} alt="">{x(p.name)}</span>; })}</div>
   </article>))}</div>
   </div>
 </section>

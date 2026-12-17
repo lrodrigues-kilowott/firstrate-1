@@ -12,6 +12,9 @@
   // easter egg for the curious
   console.log('%cfr%c  Firstrate — the right leadership changes everything.', 'background:#003328;color:#cbb68e;font:600 16px sans-serif;padding:4px 10px;border-radius:4px', 'color:#89795b;font:14px sans-serif');
   if (!(window.__frHash || location.hash)) scrollTo(0, 0);
+  // client logos are in the HTML once; duplicate them here for the seamless marquee loop
+  const track = $('.logos-strip__track');
+  if (track) { const dup = document.createElement('span'); dup.style.display = 'contents'; dup.setAttribute('aria-hidden', 'true'); [...track.children].forEach(i => { const n = i.cloneNode(true); n.alt = ''; dup.appendChild(n); }); track.appendChild(dup); }
   const desktop = () => matchMedia('(min-width: 901px)').matches;
   const fine = matchMedia('(pointer: fine)').matches;
 

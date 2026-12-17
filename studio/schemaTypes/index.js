@@ -83,7 +83,7 @@ const single = (name, title, fields) => defineType({ name, title, type: 'documen
 
 const homePage = single('homePage', 'Home', [
   defineField({ name: 'tunnel', type: 'object', title: 'Opening photo tunnel', fields: [defineField({ name: 'images', type: 'array', of: [{ type: 'richImage' }] }), loc('label', 'Label'), loc('text', 'Text', 'localeText'), loc('buttonLabel', 'Button')] }),
-  defineField({ name: 'hero', type: 'object', fields: [str('video', 'Background video URL'), loc('lines', 'Headline lines', 'localeList'), loc('sub', 'Sub-headline')] }),
+  defineField({ name: 'hero', type: 'object', fields: [str('video', 'Background video base path (no extension; needs .mp4, .webm and -poster.webp)'), loc('lines', 'Headline lines', 'localeList'), loc('sub', 'Sub-headline')] }),
   loc('trustedBy', '"Trusted by" label'),
   defineField({ name: 'promise', title: 'Three promises', type: 'object', fields: [loc('title', 'Title'), defineField({ name: 'steps', type: 'array', of: [{ type: 'localeString' }] }),
     defineField({ name: 'acts', type: 'array', of: [{ type: 'object', fields: [loc('label', 'Label'), loc('heading', 'Heading (wrap highlighted words in *asterisks*)'), loc('sub', 'Text', 'localeText'), loc('linkLabel', 'Link label'), str('page', 'Page'), str('anchor', 'Anchor'), str('service', 'Pre-select service'), loc('cursor', 'Cursor label'),

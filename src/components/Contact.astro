@@ -1,14 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getContent, t, imgSrc } from '../lib/content';
+import { serviceDocs, seoUi } from '../lib/seo';
+import { getContent, t, imgSrc, pic } from '../lib/content';
 import { pageUrl, type Lang } from '../lib/routes';
 const { lang } = Astro.props as { lang: Lang };
 const c = await getContent();
+const crumbs = [{ name: t(c.settings.ui.crumbHome, lang), url: pageUrl(lang, 'home') }, { name: t(c.contact.crumb ?? c.contact.title, lang), url: pageUrl(lang, 'contact') }];
 const S = c.settings, P = c.contact;
 const x = (v: any) => t(v, lang);
 const cur = (k: string) => x(S.cursor[k]);
 ---
-<Base lang={lang} kind="inner" page="contact" seo={{ title: x(P.seo.title), description: x(P.seo.description) }} altUrls={{ no: pageUrl('no', 'contact'), en: pageUrl('en', 'contact') }} marquee={false}>
+<Base lang={lang} kind="inner" page="contact" seo={{ title: x(P.seo.title), description: x(P.seo.description) }} altUrls={{ no: pageUrl('no', 'contact'), en: pageUrl('en', 'contact') }} marquee={false} crumbs={crumbs} offices>
 <main id="main">
 <span id="top"></span>
 
@@ -18,8 +20,8 @@ const cur = (k: string) => x(S.cursor[k]);
       <p class="ph__crumbs"><a href={pageUrl(lang, 'home')}>{x(S.ui.crumbHome)}</a> / {x(P.crumb)}</p>
       <h1 class="h-xl" data-split style="margin-top:1.375rem">{x(P.title)}</h1>
       <p class="ph__lead rv" style="margin-top:1.75rem">{x(P.lead)}</p>
-      <div class="addr-list rv">{S.offices.map((o: any) => <div><h3>{o.city}</h3><p>{o.company}<br>{o.street}</p></div>)}</div>
-      <figure class="ct__img" data-reveal><img src={imgSrc(P.image)} alt={x(P.image.alt)}></figure>
+      <div class="addr-list rv">{S.offices.map((o: any) => <div><h2 class="fh">{o.city}</h2><p>{o.company}<br>{o.street}</p></div>)}</div>
+      <figure class="ct__img" data-reveal><img {...pic(P.image, '(max-width: 900px) 100vw, 45vw')} alt={x(P.image.alt)}></figure>
     </div>
     <div class="ct__form dark rv">
       <span class="notch" aria-hidden="true"></span>
@@ -29,6 +31,7 @@ const cur = (k: string) => x(S.cursor[k]);
           <label class="field"><span>{x(P.form.fEmail)}</span><input name="email" type="email" autocomplete="email" required></label>
         </div>
         <label class="field"><span>{x(P.form.fCompany)}</span><input name="org" autocomplete="organization"></label>
+        <fieldset class="interest"><legend>{seoUi(lang).formInterest}</legend><div class="interest__list">{serviceDocs.map((s: any) => <label><input type="checkbox" name="interest" value={s.slug.no}><span>{s.title[lang]}</span></label>)}<label><input type="checkbox" name="interest" value="annet"><span>{seoUi(lang).formInterestOther}</span></label></div></fieldset>
         <label class="field"><span>{x(P.form.fMessage)}</span><textarea name="msg" rows="5"></textarea></label>
         <div class="form__send">
           <button class="btn btn--white" type="submit" data-cursor={cur('send')}>{x(P.form.send)}</button>

@@ -1,14 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getContent, t } from '../lib/content';
+import { getContent, t, pic } from '../lib/content';
 import { pageUrl, type Lang } from '../lib/routes';
 import { ptHtml } from '../lib/render';
 const { lang } = Astro.props as { lang: Lang };
 const c = await getContent();
+const crumbs = [{ name: t(c.settings.ui.crumbHome, lang), url: pageUrl(lang, 'home') }, { name: t(c.privacy.crumb ?? c.privacy.title, lang), url: pageUrl(lang, 'privacy') }];
 const S = c.settings, P = c.privacy;
 const x = (v: any) => t(v, lang);
 ---
-<Base lang={lang} kind="inner" page="privacy" seo={{ title: x(P.seo.title), description: x(P.seo.description) }} altUrls={{ no: pageUrl('no', 'privacy'), en: pageUrl('en', 'privacy') }}>
+<Base lang={lang} kind="inner" page="privacy" seo={{ title: x(P.seo.title), description: x(P.seo.description) }} altUrls={{ no: pageUrl('no', 'privacy'), en: pageUrl('en', 'privacy') }} crumbs={crumbs}>
 <main id="main">
 <span id="top"></span>
 

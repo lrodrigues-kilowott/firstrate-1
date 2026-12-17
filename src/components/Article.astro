@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getContent, t, imgSrc } from '../lib/content';
+import { getContent, t, imgSrc, pic } from '../lib/content';
 import { pageUrl, articleUrl, personUrl, type Lang } from '../lib/routes';
 import { ptHtml } from '../lib/render';
 const { lang, article: a } = Astro.props as { lang: Lang; article: any };
@@ -9,9 +9,10 @@ const S = c.settings;
 const x = (v: any) => t(v, lang);
 const cur = (k: string) => x(S.cursor[k]);
 const au = c.person(a.author);
+const crumbs = [{ name: x(S.ui.crumbHome), url: pageUrl(lang, 'home') }, { name: x(c.news.crumb ?? c.news.title), url: pageUrl(lang, 'news') }, { name: x(a.title ?? a.seo.title), url: articleUrl(lang, a) }];
 const seo = { title: x(a.seo.title), description: x(a.seo.description) };
 ---
-<Base lang={lang} kind="inner" page="news" current="news" seo={seo} altUrls={{ no: articleUrl('no', a), en: articleUrl('en', a) }}>
+<Base lang={lang} kind="inner" page="news" current="news" seo={seo} altUrls={{ no: articleUrl('no', a), en: articleUrl('en', a) }} crumbs={crumbs}>
 <main id="main">
 <span id="top"></span>
 
@@ -19,12 +20,12 @@ const seo = { title: x(a.seo.title), description: x(a.seo.description) };
 <section class="ph art-hero">
   <p class="ph__crumbs"><a href={pageUrl(lang, 'home')}>{x(S.ui.crumbHome)}</a> / <a href={pageUrl(lang, 'news')}>{x(c.news.crumb)}</a></p>
   <h1 class="h-l art-h" data-split style="margin-top:1.375rem">{x(a.title)}</h1>
-  <p class="art-meta"><img src={imgSrc(au.image)} alt="">{x(a.writtenBy)}&nbsp;<b>{x(au.name)}</b>&nbsp;· {x(a.metaDate)}</p>
+  <p class="art-meta"><img {...pic(au.image, '64px')} alt="">{x(a.writtenBy)}&nbsp;<b>{x(au.name)}</b>&nbsp;· {x(a.metaDate)}</p>
 </section>
-<figure class="ph__media"><img src={imgSrc(a.heroImage)} alt={x(a.heroImage.alt)}></figure>
+<figure class="ph__media"><img {...pic(a.heroImage, '100vw')} alt={x(a.heroImage.alt)}></figure>
 <article class="art-body">
   <Fragment set:html={ptHtml(x(a.body), lang, c.articles)} />
-  <a class="art-sign" href={personUrl(lang, au.slug.current)} data-cursor={cur('articleProfile')}><img src={imgSrc(au.image)} alt=""><div><b>{x(au.name)}</b><span>{x(au.teamRole)}</span></div></a>
+  <a class="art-sign" href={personUrl(lang, au.slug.current)} data-cursor={cur('articleProfile')}><img {...pic(au.image, '64px')} alt=""><div><b>{x(au.name)}</b><span>{x(au.teamRole)}</span></div></a>
 </article>
 
 </main>

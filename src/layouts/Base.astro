@@ -3,6 +3,7 @@ import { getContent, t, imgSrc } from '../lib/content';
 import { pageUrl, linkHref, type Lang } from '../lib/routes';
 import frags from '../lib/frags.json';
 import { SITE_URL, IS_PRODUCTION, abs } from '../lib/env';
+import { parseAddress } from '../lib/seo';
 
 interface Props {
   lang: Lang;
@@ -13,8 +14,12 @@ interface Props {
   current?: 'services' | 'about' | 'news';
   marquee?: boolean;
   ogImage?: string;
+  crumbs?: { name: string; url: string }[];   // BreadcrumbList (every page except home)
+  schema?: any[];                            // extra JSON-LD nodes (Service, Person, FAQPage ...)
+  noindex?: boolean;                         // 404: no canonical/hreflang, always noindex
+  offices?: boolean;                         // include the four office nodes in the JSON-LD graph
 }
-const { lang, kind, page, seo, altUrls, current, marquee = true, ogImage = '/assets/og/default.jpg' } = Astro.props;
+const { lang, kind, page, seo, altUrls, current, marquee = true, ogImage = '/assets/og/default.jpg', crumbs, schema = [], noindex = false } = Astro.props;
 const c = await getContent();
 const S = c.settings;
 const ui = (k: string) => t(S.ui[k], lang);
@@ -22,9 +27,24 @@ const cur = (k: string) => t(S.cursor[k], lang);
 const site = SITE_URL;
 const home = pageUrl(lang, 'home');
 const nbIsOn = lang === 'no', enIsOn = lang === 'en';
-const jsonld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Firstrate Consulting', url: site + '/', foundingDate: '2021', areaServed: 'NO',
-  address: S.offices.map((o: any) => ({ '@type': 'PostalAddress', addressLocality: o.city, streetAddress: o.street, addressCountry: 'NO' })),
-  knowsAbout: ['Lederrekruttering', 'Executive Search', 'Interimledelse', 'Interimleder', 'Interim CEO', 'Interim CFO', 'Lederutvikling', 'Lederstøtte'] });
+const orgId = site + '/#organization';
+const description = lang === 'no'
+  ? 'Firstrate Consulting er et kompetansehus innen executive search, interimledelse, rekruttering og lederutvikling, med kontorer i Oslo, Stavanger, Fredrikstad og Hønefoss.'
+  : 'Firstrate Consulting is a consultancy in executive search, interim management, recruitment and leadership development, with offices in Oslo, Stavanger, Fredrikstad and Hønefoss.';
+const org = { '@type': ['Organization', 'ProfessionalService'], '@id': orgId, name: 'Firstrate Consulting', legalName: 'Firstrate Consulting AS', url: site + '/',
+  logo: { '@type': 'ImageObject', url: abs('/assets/og/logo.png'), width: 512, height: 512 }, image: abs('/assets/og/default.jpg'), description, foundingDate: '2021',
+  areaServed: { '@type': 'Country', name: 'Norway' }, inLanguage: ['nb-NO', 'en'],
+  // TODO(client): add the LinkedIn company page URL to sameAs once supplied (it is not on the site today)
+  sameAs: [S.vacanciesUrl],
+  contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer service', email: S.email, telephone: S.phone, areaServed: 'NO', availableLanguage: ['nb', 'en'] }],
+  knowsAbout: ['Executive search', 'Interimledelse', 'Rekruttering', 'Talent acquisition', 'Lederutvikling', 'Organisasjonsutvikling', 'HR-markedsføring'] };
+// TODO(client): geo coordinates per office are not on the site; add { geo: { latitude, longitude } } when supplied
+const officeNodes = S.offices.map((o: any) => ({ '@type': ['LocalBusiness', 'ProfessionalService'], '@id': site + '/#office-' + o.city.toLowerCase().replace('ø', 'o'), name: 'Firstrate Consulting ' + o.city,
+  url: abs(pageUrl(lang, 'contact')), parentOrganization: { '@id': orgId }, areaServed: { '@type': 'Country', name: 'Norway' },
+  address: { '@type': 'PostalAddress', ...parseAddress(o.street), addressCountry: 'NO' } }));
+const showOffices = !!Astro.props.offices;
+const crumbList = crumbs && crumbs.length ? { '@type': 'BreadcrumbList', itemListElement: crumbs.map((cr: any, i: number) => ({ '@type': 'ListItem', position: i + 1, name: cr.name, item: abs(cr.url) })) } : null;
+const jsonld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [org, ...(showOffices ? officeNodes : []), ...(crumbList ? [crumbList] : []), ...schema] });
 const isHome = kind === 'home';
 const cookieText = lang === 'no' ? { title: 'Informasjonskapsler', text: 'Vi bruker informasjonskapsler for anonym trafikkstatistikk og for å forbedre nettstedet.', more: 'Les mer', decline: 'Avvis', accept: 'Godta' } : { title: 'Cookies', text: 'We use cookies for anonymous traffic statistics and to improve the website.', more: 'Read more', decline: 'Decline', accept: 'Accept' };
 const navLinks = [['services', ui('navServicesLabel')], ['about', ui('navAboutLabel')], ['news', ui('navNewsLabel')]];
@@ -38,11 +58,11 @@ const logoHref = isHome ? '#top' : home;
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{seo.title}</title>
 {seo.description && <meta name="description" content={seo.description}>}
-<link rel="canonical" href={abs(altUrls[lang])}>
-<link rel="alternate" hreflang="nb-NO" href={abs(altUrls.no)}>
-<link rel="alternate" hreflang="en" href={abs(altUrls.en)}>
-<link rel="alternate" hreflang="x-default" href={abs(altUrls.no)}>
-{!IS_PRODUCTION && <meta name="robots" content="noindex, nofollow">}
+{!noindex && <link rel="canonical" href={abs(altUrls[lang])}>}
+{!noindex && <link rel="alternate" hreflang="nb-NO" href={abs(altUrls.no)}>}
+{!noindex && <link rel="alternate" hreflang="en" href={abs(altUrls.en)}>}
+{!noindex && <link rel="alternate" hreflang="x-default" href={abs(altUrls.no)}>}
+{noindex ? <meta name="robots" content="noindex, follow"> : !IS_PRODUCTION && <meta name="robots" content="noindex, nofollow">}
 <meta name="theme-color" content="#ffffff">
 {import.meta.env.PUBLIC_FORM_ENDPOINT && <meta name="fr-form-endpoint" content={import.meta.env.PUBLIC_FORM_ENDPOINT}>}
 <meta property="og:site_name" content="Firstrate Consulting">
@@ -70,6 +90,7 @@ const logoHref = isHome ? '#top' : home;
 <link rel="stylesheet" href="/assets/css/home-chain.css">
 <link rel="stylesheet" href="/assets/css/misc.css">
 <link rel="stylesheet" href="/assets/css/cookie.css">
+<link rel="stylesheet" href="/assets/css/seo.css">
 {isHome && <link rel="stylesheet" href="/assets/css/home-moments.css">}
 {isHome && <link rel="stylesheet" href="/assets/css/home-extra.css">}
 <script type="application/ld+json" set:html={jsonld}></script>
@@ -77,9 +98,9 @@ const logoHref = isHome ? '#top' : home;
 </head>
 <body>
 <a class="skip" href="#main">{ui('skip')}</a>
-{!isHome && <div class="curtain" aria-hidden="true"><img src="/assets/img/logo-white.webp" alt=""></div>}
+{!isHome && <div class="curtain" aria-hidden="true"><img src="/assets/img/logo-white.webp" width="1000" height="275" alt=""></div>}
 <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__label"></span><span class="cursor__mark" set:html={frags.cursorMark}></span></div>
-{isHome && <div class="loader" aria-hidden="true"><img src="/assets/img/logo-white.webp" alt=""><span class="loader__bar"><i></i></span></div>}
+{isHome && <div class="loader" aria-hidden="true"><img src="/assets/img/logo-white.webp" width="1000" height="275" alt=""><span class="loader__bar"><i></i></span></div>}
 
 <header class="nav" id="nav">
   <nav class="nav__links" aria-label={ui('mainMenuAria')}>
@@ -110,21 +131,21 @@ const logoHref = isHome ? '#top' : home;
 {isHome ? (
 <footer class="footer">
   <div class="footer__cols wrap">
-    <div><h4>{ui('footOffices')}</h4><p set:html={['Oslo', 'Stavanger', 'Fredrikstad', 'Hønefoss'].join('<br>')}></p></div>
-    <div><h4>{ui('footServices')}</h4><p set:html={S.footerServices.map((m: any) => `<a href="${pageUrl(lang, 'services', m.anchor)}">${t(m.label, lang)}</a>`).join('<br>')}></p></div>
-    <div><h4>{ui('footTalk')}</h4><p><a href={`mailto:${S.email}`}>{S.email}</a><br><a href={`tel:${S.phone}`}>{S.phoneLabel}</a></p></div>
-    <div><h4>{ui('footCompany')}</h4><p><a href={pageUrl(lang, 'about')}>{ui('footPeople')}</a><br><a href={pageUrl(lang, 'privacy')}>{ui('footPrivacy')}</a><br><a href={pageUrl('no', 'home')} hreflang="nb">{ui('otherLang')}</a></p></div>
+    <div><h2 class="fh">{ui('footOffices')}</h2><p set:html={['Oslo', 'Stavanger', 'Fredrikstad', 'Hønefoss'].join('<br>')}></p></div>
+    <div><h2 class="fh">{ui('footServices')}</h2><p set:html={S.footerServices.map((m: any) => `<a href="${pageUrl(lang, 'services', m.anchor)}">${t(m.label, lang)}</a>`).join('<br>')}></p></div>
+    <div><h2 class="fh">{ui('footTalk')}</h2><p><a href={`mailto:${S.email}`}>{S.email}</a><br><a href={`tel:${S.phone}`}>{S.phoneLabel}</a></p></div>
+    <div><h2 class="fh">{ui('footCompany')}</h2><p><a href={pageUrl(lang, 'about')}>{ui('footPeople')}</a><br><a href={pageUrl(lang, 'privacy')}>{ui('footPrivacy')}</a><br><a href={pageUrl('no', 'home')} hreflang="nb">{ui('otherLang')}</a></p></div>
   </div>
-  <img class="footer__mark" src="/assets/img/logo-white.webp" alt="Firstrate">
+  <img class="footer__mark" src="/assets/img/logo-white.webp" width="1000" height="275" alt="Firstrate">
   <p class="footer__legal wrap"><span>{ui('legal')}</span><span>{ui('footage')}</span><a href="#top" class="totop" aria-label={ui('toTop')} data-cursor={cur('top')} set:html={frags.totop}></a></p>
 </footer>
 ) : (
 <footer class="footer">
   <div class="footer__cols footer__cols--5 wrap">
-    <div><h4>{ui('iFootAbout')}</h4><p><a href={pageUrl(lang, 'about')}>{ui('iFootAboutUs')}</a><br><a href={pageUrl(lang, 'services')}>{ui('iFootServices')}</a><br><a href={pageUrl(lang, 'contact')}>{ui('iFootContact')}</a><br><a href={pageUrl(lang, 'privacy')}>{ui('iFootPrivacy')}</a></p></div>
-    {S.offices.map((o: any) => <div><h4>{t(o.footerLabel, lang)}</h4><p>{o.company}<br>{o.street}</p></div>)}
+    <div><h2 class="fh">{ui('iFootAbout')}</h2><p><a href={pageUrl(lang, 'about')}>{ui('iFootAboutUs')}</a><br><a href={pageUrl(lang, 'services')}>{ui('iFootServices')}</a><br><a href={pageUrl(lang, 'contact')}>{ui('iFootContact')}</a><br><a href={pageUrl(lang, 'privacy')}>{ui('iFootPrivacy')}</a></p></div>
+    {S.offices.map((o: any) => <div><h2 class="fh">{t(o.footerLabel, lang)}</h2><p>{o.company}<br>{o.street}</p></div>)}
   </div>
-  <img class="footer__mark" src="/assets/img/logo-white.webp" alt="Firstrate" loading="lazy">
+  <img class="footer__mark" src="/assets/img/logo-white.webp" width="1000" height="275" alt="Firstrate" loading="lazy">
   <p class="footer__legal wrap"><span>{ui('iLegal')}</span><a href="#top" class="totop" aria-label={ui('toTop')} data-cursor={cur('top')} set:html={frags.totop}></a></p>
 </footer>
 )}
@@ -138,6 +159,7 @@ const logoHref = isHome ? '#top' : home;
   <p>{cookieText.text} <a href={pageUrl(lang, 'privacy', 's4')}>{cookieText.more}</a></p>
   <div class="cookie__btns"><button type="button" data-cookie="decline">{cookieText.decline}</button><button type="button" data-cookie="accept">{cookieText.accept}</button></div>
 </div>
+<script is:inline src="/assets/js/analytics.js"></script>
 <script is:inline src="/assets/js/cookie.js"></script>
 <script is:inline src="/assets/js/form.js"></script>
 <script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>

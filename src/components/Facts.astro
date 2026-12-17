@@ -1,0 +1,17 @@
+---
+// D3: quotable facts ("Om Firstrate i tall"). Unconfirmed numbers are TODO(client) and render on test builds only.
+import { SEO, seoUi, showTodo } from '../lib/seo';
+import type { Lang } from '../lib/routes';
+const { lang } = Astro.props as { lang: Lang };
+const u = seoUi(lang), f = SEO.ui.facts;
+const rows: [string, string][] = [[u.factFounded, f.founded], [u.factOffices, `${f.offices}: ${u.officesValue}`], [u.factAdvisers, String(f.advisers)], [u.factSectors, u.sectorsValue]];
+---
+<section class="facts" aria-labelledby="facts-h">
+  <p class="kicker">{u.factsKicker}</p>
+  <h2 class="h-l" id="facts-h">{u.factsHeading}</h2>
+  <dl class="facts__grid">
+    {rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+    {showTodo && <div><dt>{u.factPlacements}</dt><dd><mark class="todo">{f.todoPlacements}</mark></dd></div>}
+    {showTodo && <div><dt>{u.factInterim}</dt><dd><mark class="todo">{f.todoInterim}</mark></dd></div>}
+  </dl>
+</section>

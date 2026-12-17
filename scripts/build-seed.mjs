@@ -222,6 +222,7 @@ function homeFn($, lang) {
   };
 }
 const home = pair('index', homeFn);
+home.hero.video = '/assets/video/hero'; // self-hosted: hero.mp4 / hero.webm / hero-poster.webp
 push({ _id: 'page-home', _type: 'homePage', ...home });
 
 /* SERVICES page */
@@ -291,6 +292,37 @@ sd.offices.forEach((o, i) => (o.footerLabel = inner.ui.addr.map(x=>x)[i])); dele
 sd.cursor = cur;
 sd.ui = { ...sd.ui, ...inner.ui, crumbHome: sample.home, crumbAbout: sample.about, meetTeam: sample.meetTeam };
 
+/* B3: descriptive alt text. Empty alts from the prototype are filled per image (NO first, then EN); people = name + published role; logos = "[Company] logo". */
+const ALT = {
+  'Executive-Search.jpg': ['Rådgivere i samtale om et executive search-oppdrag', 'Advisers in conversation about an executive search assignment'],
+  'Rekruttering.jpg': ['Rekrutteringssamtale mellom rådgiver og kandidat', 'Recruitment conversation between an adviser and a candidate'],
+  'Organisasjonsutvikling.jpg': ['Ledergruppe i arbeidsøkt om organisasjonsutvikling', 'Leadership team in a working session on organisational development'],
+  '222_te_teamagile-9399.webp': ['Kolleger som feirer sammen', 'Colleagues celebrating together'],
+  'mitch-gaiser-qg8Gy0SZ1UA-unsplash.webp': ['Møte der en spesialist ansettes', 'A meeting about hiring a specialist'],
+  'razvan-ciocan-DUNLSFRBNdc-unsplash.webp': ['Team som jobber med arbeidsgivermerkevare og HR-markedsføring', 'Team working on employer branding and HR marketing'],
+  'marcello-smith-xo3BU-IkqcA-unsplash.webp': ['Lederutvikling i praksis: en leder i samtale', 'Leadership development in practice: a leader in conversation'],
+  'andrzej-kryszpiniuk-GXT7AWP-03s-unsplash.webp': ['Kontorlokaler for rådgivere i Firstrate', 'Office space for Firstrate advisers'],
+  'catalin-dragu-VOHg6WZeSJ8-unsplash.webp': ['Illustrasjonsbilde til artikkelen om rekruttering', 'Illustration for the article on recruitment'],
+  'sander-weeteling-iGDg_f_mlWo-unsplash.webp': ['Kontaktbilde: møte mellom to personer', 'Contact page photo: a meeting between two people'],
+  'Mats-og-Wendy.jpg': ['Mats Løstegård og Wendy Skjellnan, partnere i Firstrate', 'Mats Løstegård and Wendy Skjellnan, partners at Firstrate'],
+  'Firstrate-bilde.jpg': ['Rådgiver i kundemøte', 'Adviser in a client meeting'],
+};
+const isEmptyAlt = a => !a || (typeof a === 'object' ? !(a.no || a.en) : !String(a).trim());
+(function fillAlt(o, ctx) {
+  if (Array.isArray(o)) return o.forEach(x => fillAlt(x, ctx));
+  if (!o || typeof o !== 'object') return;
+  if (o._type === 'person') ctx = o;
+  for (const [k, v] of Object.entries(o)) {
+    if (v && typeof v === 'object' && v._type === 'image' && v.localSrc) {
+      const f = v.localSrc;
+      if (ALT[f] && isEmptyAlt(v.alt)) v.alt = { no: ALT[f][0], en: ALT[f][1] };
+      else if (ctx && k === 'image' && ctx.name && ctx.teamRole) {
+        const cap = r => r.replace(/\b(\w)(\w*)/g, (m, a, b) => a.toUpperCase() + b);
+        v.alt = { no: ctx.name.no + ', ' + ctx.teamRole.no, en: ctx.name.en + ', ' + ctx.teamRole.en };
+      }
+    } else fillAlt(v, ctx);
+  }
+})(docs, null);
 /* strip undefined, write */
 const strip = v => JSON.parse(JSON.stringify(v).replace(/\s*\\?\([^()"]*[Pp]rototype[^()"]*\)/g, '').replace(/talentaquisition/g, 'talentacquisition'));
 const out = strip(docs);

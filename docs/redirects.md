@@ -9,8 +9,8 @@
 
 | Variable | Effect |
 | --- | --- |
-| `VERCEL_ENV=production` (set by Vercel on the production deployment) | indexable build: no noindex, real robots.txt |
-| anything else | `X-Robots`-style `<meta name="robots" content="noindex, nofollow">` and `robots.txt` with `Disallow: /` |
+| `VERCEL_ENV=production` **and** `SITE_URL` set explicitly (live project only) | indexable build: no noindex, real robots.txt |
+| anything else, including the `*.vercel.app` test site | `<meta name="robots" content="noindex, nofollow">` and `robots.txt` with `Disallow: /` |
 | `SITE_URL` | origin for canonical, hreflang, og:*, sitemap, schema, llms.txt (default `https://www.firstrate.no`) |
 | `PUBLIC_GTM_ID` | GTM container; nothing is loaded when empty |
 | `PUBLIC_FORM_ENDPOINT` | enquiry form endpoint |

@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { getContent, t } from '../lib/content';
+import { pageUrl, type Lang } from '../lib/routes';
+import { ptHtml } from '../lib/render';
+const { lang } = Astro.props as { lang: Lang };
+const c = await getContent();
+const S = c.settings, P = c.privacy;
+const x = (v: any) => t(v, lang);
+---
+<Base lang={lang} kind="inner" page="privacy" seo={{ title: x(P.seo.title), description: x(P.seo.description) }} altUrls={{ no: pageUrl('no', 'privacy'), en: pageUrl('en', 'privacy') }}>
+<main id="main">
+<span id="top"></span>
+
+<section class="ph">
+  <h1 class="h-l ph__h" data-split>{x(P.title)}</h1>
+  <div class="ph__row"><p class="ph__lead">{x(P.lead)}</p><p class="ph__crumbs"><a href={pageUrl(lang, 'home')}>{x(S.ui.crumbHome)}</a> / {x(P.crumb)}</p></div>
+</section>
+<section class="sec">
+  <div class="pv"><nav class="pv__toc" aria-label={x(P.tocLabel)}>{P.sections.map((s: any) => <a href={'#' + s.id}>{x(s.heading)}</a>)}</nav><div>{P.sections.map((s: any) => <section class="pv__sec" id={s.id}><h2>{x(s.heading)}</h2><Fragment set:html={ptHtml(x(s.body), lang, c.articles)} /></section>)}</div></div>
+</section>
+
+</main>
+</Base>

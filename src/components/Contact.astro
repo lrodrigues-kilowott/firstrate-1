@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import { getContent, t, imgSrc } from '../lib/content';
+import { pageUrl, type Lang } from '../lib/routes';
+const { lang } = Astro.props as { lang: Lang };
+const c = await getContent();
+const S = c.settings, P = c.contact;
+const x = (v: any) => t(v, lang);
+const cur = (k: string) => x(S.cursor[k]);
+---
+<Base lang={lang} kind="inner" page="contact" seo={{ title: x(P.seo.title), description: x(P.seo.description) }} altUrls={{ no: pageUrl('no', 'contact'), en: pageUrl('en', 'contact') }} marquee={false}>
+<main id="main">
+<span id="top"></span>
+
+<section class="sec" style="padding-top:clamp(8.75rem,22vh,13.125rem)">
+  <div class="ct">
+    <div>
+      <p class="ph__crumbs"><a href={pageUrl(lang, 'home')}>{x(S.ui.crumbHome)}</a> / {x(P.crumb)}</p>
+      <h1 class="h-xl" data-split style="margin-top:1.375rem">{x(P.title)}</h1>
+      <p class="ph__lead rv" style="margin-top:1.75rem">{x(P.lead)}</p>
+      <div class="addr-list rv">{S.offices.map((o: any) => <div><h3>{o.city}</h3><p>{o.company}<br>{o.street}</p></div>)}</div>
+      <figure class="ct__img" data-reveal><img src={imgSrc(P.image)} alt={x(P.image.alt)}></figure>
+    </div>
+    <div class="ct__form dark rv">
+      <span class="notch" aria-hidden="true"></span>
+      <form class="form" data-enquiry novalidate>
+        <div class="form__row">
+          <label class="field"><span>{x(P.form.fName)}</span><input name="name" autocomplete="name" required></label>
+          <label class="field"><span>{x(P.form.fEmail)}</span><input name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <label class="field"><span>{x(P.form.fCompany)}</span><input name="org" autocomplete="organization"></label>
+        <label class="field"><span>{x(P.form.fMessage)}</span><textarea name="msg" rows="5"></textarea></label>
+        <div class="form__send">
+          <button class="btn btn--white" type="submit" data-cursor={cur('send')}>{x(P.form.send)}</button>
+          <p><a href={pageUrl(lang, 'privacy')}>{x(P.form.privacy)}</a></p>
+        </div>
+        <p class="form__done" hidden>{x(P.form.done)}</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+</Base>

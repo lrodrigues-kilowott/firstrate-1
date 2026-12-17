@@ -1,0 +1,33 @@
+---
+import Home from '../components/Home.astro';
+import Services from '../components/Services.astro';
+import About from '../components/About.astro';
+import News from '../components/News.astro';
+import Article from '../components/Article.astro';
+import Contact from '../components/Contact.astro';
+import Privacy from '../components/Privacy.astro';
+import Person from '../components/Person.astro';
+import { getContent } from '../lib/content';
+import { PAGE_PATHS, LANGS, pageUrl, personUrl, articleUrl } from '../lib/routes';
+
+export async function getStaticPaths() {
+  const c = await getContent();
+  const out: any[] = [];
+  const strip = (u: string) => u.replace(/^\/|\/$/g, '') || undefined;
+  for (const lang of LANGS) {
+    for (const key of Object.keys(PAGE_PATHS)) out.push({ params: { path: strip(pageUrl(lang, key)) }, props: { lang, kind: key } });
+    for (const p of c.people) if (p.hasPage?.[lang] ?? p.hasPage) out.push({ params: { path: strip(personUrl(lang, p.slug.current)) }, props: { lang, kind: 'person', person: p } });
+    for (const a of c.articles) out.push({ params: { path: strip(articleUrl(lang, a)) }, props: { lang, kind: 'article', article: a } });
+  }
+  return out;
+}
+const { lang, kind, person, article } = Astro.props as any;
+---
+{kind === 'home' && <Home lang={lang} />}
+{kind === 'services' && <Services lang={lang} />}
+{kind === 'about' && <About lang={lang} />}
+{kind === 'news' && <News lang={lang} />}
+{kind === 'contact' && <Contact lang={lang} />}
+{kind === 'privacy' && <Privacy lang={lang} />}
+{kind === 'person' && <Person lang={lang} person={person} />}
+{kind === 'article' && <Article lang={lang} article={article} />}

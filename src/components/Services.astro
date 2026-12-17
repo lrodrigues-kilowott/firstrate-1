@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import { getContent, t, imgSrc } from '../lib/content';
+import { pageUrl, linkHref, personUrl, type Lang } from '../lib/routes';
+import { ptHtml } from '../lib/render';
+const { lang } = Astro.props as { lang: Lang };
+const c = await getContent();
+const S = c.settings, P = c.servicesPage;
+const x = (v: any) => t(v, lang);
+const cur = (k: string) => x(S.cursor[k]);
+const pt = (b: any, o?: any) => ptHtml(x(b), lang, c.articles, o);
+const num = (i: number) => String(i + 1).padStart(2, '0');
+const crumbHome = x(S.ui.crumbHome);
+const inc = (s: any) => s.includes.map((i: any) => i.title ? `<li><b>${x(i.title)}</b>${x(i.text)}</li>` : `<li>${x(i.text)}</li>`).join('');
+---
+<Base lang={lang} kind="inner" page="services" current="services" seo={{ title: x(P.seo.title), description: x(P.seo.description) }} altUrls={{ no: pageUrl('no', 'services'), en: pageUrl('en', 'services') }}>
+<main id="main">
+<span id="top"></span>
+
+<section class="ph">
+  <p class="kicker">{x(P.kicker)}</p>
+  <h1 class="h-xl ph__h" data-split>{x(P.title)}</h1>
+  <div class="ph__row"><p class="ph__crumbs"><a href={pageUrl(lang, 'home')}>{crumbHome}</a> / {x(P.crumb)}</p></div>
+</section>
+<figure class="ph__media"><img src={imgSrc(P.heroImage)} alt={x(P.heroImage.alt)}></figure>
+
+<section class="chain" aria-label={x(P.chain.kicker)}>
+  <p class="kicker">{x(P.chain.kicker)}</p>
+  <h2 class="h-l" data-split>{x(P.chain.heading)}</h2>
+  <div class="chain__row">{P.chain.items.map((it: any) => <a href={'#' + it.anchor} data-cursor={x(it.cursor)}><i>{it.n}</i><b>{x(it.title)}</b><span>{x(it.text)}</span></a>)}</div>
+  <p class="chain__tag">{x(P.chain.tag)}</p>
+</section>
+
+<section class="sec">
+  <div class="svc-wrap">
+    <nav class="svc-index" aria-label={x(S.ui.navServicesLabel)}>{c.services.map((s: any, i: number) => <a href={'#' + s.anchor}><span>{num(i)}</span>{x(s.title)}</a>)}</nav>
+    <div>
+  {c.services.map((s: any, i: number) => (
+  <article class="svc" id={s.anchor}>
+    <div class="svc__head"><span class="svc__n">{num(i)}</span><h2 class="h-l" data-split>{x(s.title)}</h2></div>
+    <figure class="svc__img" data-reveal><img src={imgSrc(s.image)} alt={x(s.image.alt)} loading="lazy"></figure>
+    <div class="svc__intro body" set:html={pt(s.intro)}></div>
+    <p class="svc__sub">{x(s.includesHeading)}</p>
+    <ul class={s.plain ? 'incl incl--plain' : 'incl'} set:html={inc(s)}></ul>
+    {s.afterIncludes && <p class="body" style="margin-top:1.125rem" set:html={ptHtml(x(s.afterIncludes), lang, c.articles).replace(/^<p>|<\/p>$/g, '')}></p>}
+    {s.sub && <Fragment>
+      <p class="svc__sub" id={s.sub.id}>{x(s.sub.heading)}</p>
+      <div class="svc__intro body" set:html={pt(s.sub.body)}></div>
+      <p class="svc__sub">{x(s.sub.listHeading)}</p>
+      <ul class="incl incl--plain">{s.sub.items.map((i: any) => <li>{x(i)}</li>)}</ul>
+    </Fragment>}
+    <p class="svc__sub">{x(s.consultantsHeading)}</p>
+    <div class="cons">{s.consultants.map((r: any) => { const p = c.person(r); return p.hasPage ? <a href={personUrl(lang, p.slug.current)} data-cursor={cur('profile')}><img src={imgSrc(p.image)} alt="">{x(p.name)}</a> : <span><img src={imgSrc(p.image)} alt="">{x(p.name)}</span>; })}</div>
+  </article>))}</div>
+  </div>
+</section>
+
+<section class="sec" id="sammenheng">
+  <div class="ed">
+    <div><p class="kicker">{x(P.bigPicture.kicker)}</p><h2 class="h-l" data-split>{x(P.bigPicture.heading)}</h2></div>
+    <div class="body"><p class="lead" data-ink>{x(P.bigPicture.lead)}</p>
+    <p class="svc__sub">{x(P.bigPicture.subHeading)}</p>
+    <ul class="incl">{P.bigPicture.items.map((i: any) => <li><b>{x(i.title)}</b>{x(i.text)}</li>)}</ul></div>
+  </div>
+</section>
+
+<section class="panel-dark dark">
+  <div class="why">
+    <div><p class="kicker">{x(P.why.kicker)}</p><h2 class="h-l" data-split>{x(P.why.heading)}</h2></div>
+    <div class="body"><p class="lead" data-ink>{x(P.why.lead)}</p>{x(P.why.paras).map((p: string) => <p class="rv">{p}</p>)}</div>
+  </div>
+</section>
+
+<section class="statement">
+  <p class="kicker">{x(P.statement.kicker)}</p>
+  <h2 class="h-l" data-ink>{x(P.statement.heading)}</h2>
+  <a href={pageUrl(lang, 'contact')} class="btn btn--dark" data-cursor={cur('contact')}>{x(P.statement.buttonLabel)}</a>
+</section>
+
+</main>
+</Base>

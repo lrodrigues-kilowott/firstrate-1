@@ -1,0 +1,11 @@
+{
+ "cursorMark": "<svg viewBox=\"35 8 330 292\" class=\"frmark\" aria-hidden=\"true\"><path d=\"M35 143H80V240H35Z\"></path><path d=\"M80 240V166A158 158 0 0 1 238 8H325V108H238A58 58 0 0 0 180 166V240Z\"></path><path d=\"M220 143H365V300H265V240H220Z\"></path></svg>",
+ "tunnelLabel": "<svg viewBox=\"35 8 330 292\" class=\"frmark\" aria-hidden=\"true\"><path d=\"M35 143H80V240H35Z\"></path><path d=\"M80 240V166A158 158 0 0 1 238 8H325V108H238A58 58 0 0 0 180 166V240Z\"></path><path d=\"M220 143H365V300H265V240H220Z\"></path></svg>",
+ "ntIcon": "<svg viewBox=\"35 8 330 292\" aria-hidden=\"true\"><path d=\"M35 143H80V240H35Z\"></path><path d=\"M80 240V166A158 158 0 0 1 238 8H325V108H238A58 58 0 0 0 180 166V240Z\"></path><path d=\"M220 143H365V300H265V240H220Z\"></path></svg>",
+ "mfMark": "<svg viewBox=\"35 8 330 292\" class=\"mf-mark__svg\" aria-hidden=\"true\"><path class=\"mk-bar\" d=\"M35 143H80V240H35Z\"></path><path class=\"mk-arch\" d=\"M80 240V166A158 158 0 0 1 238 8H325V108H238A58 58 0 0 0 180 166V240Z\"></path><path class=\"mk-foot\" d=\"M220 143H365V300H265V240H220Z\"></path></svg><svg class=\"mf-cursor\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 2l16 9-7 2-3 7z\"></path></svg>",
+ "totop": "<svg viewBox=\"35 8 330 292\" class=\"frmark\" aria-hidden=\"true\"><path d=\"M35 143H80V240H35Z\"></path><path d=\"M80 240V166A158 158 0 0 1 238 8H325V108H238A58 58 0 0 0 180 166V240Z\"></path><path d=\"M220 143H365V300H265V240H220Z\"></path></svg>",
+ "quote": "<svg viewBox=\"35 8 330 292\" class=\"frmark quote__mark\" aria-hidden=\"true\"><path d=\"M35 143H80V240H35Z\"></path><path d=\"M80 240V166A158 158 0 0 1 238 8H325V108H238A58 58 0 0 0 180 166V240Z\"></path><path d=\"M220 143H365V300H265V240H220Z\"></path></svg>",
+ "curtain": "<img src=\"@@IMG:assets/img/logo-white.webp@@\" alt=\"\">",
+ "totopInner": "<svg viewBox=\"35 8 330 292\" class=\"frmark\" aria-hidden=\"true\"><path d=\"M35 143H80V240H35Z\"></path><path d=\"M80 240V166A158 158 0 0 1 238 8H325V108H238A58 58 0 0 0 180 166V240Z\"></path><path d=\"M220 143H365V300H265V240H220Z\"></path></svg>",
+ "loaderBar": "<img src=\"@@IMG:assets/img/logo-white.webp@@\" alt=\"\"><span class=\"loader__bar\"><i></i></span>"
+}

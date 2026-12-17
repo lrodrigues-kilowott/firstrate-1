@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import TeamStrip from './TeamStrip.astro';
+import { getContent, t, imgSrc } from '../lib/content';
+import { pageUrl, personUrl, linkHref, type Lang } from '../lib/routes';
+import { ptHtml } from '../lib/render';
+const { lang, person: p } = Astro.props as { lang: Lang; person: any };
+const c = await getContent();
+const S = c.settings;
+const x = (v: any) => t(v, lang);
+const cur = (k: string) => x(S.cursor[k]);
+const others = c.people.filter((o: any) => o._id !== p._id);
+const seo = { title: x(p.seo?.title), description: x(p.seo?.description) };
+---
+<Base lang={lang} kind="inner" page="about" current="about" seo={{ title: seo.title ?? `${x(p.name)} – Firstrate`, description: seo.description }} altUrls={{ no: personUrl('no', p.slug.current), en: personUrl('en', p.slug.current) }}>
+<main id="main">
+<span id="top"></span>
+
+<section class="pf">
+  <figure class="pf__img" data-reveal><img src={imgSrc(p.image)} alt={x(p.image.alt)}></figure>
+  <div>
+    <p class="ph__crumbs"><a href={pageUrl(lang, 'home')}>{x(S.ui.crumbHome)}</a> / <a href={pageUrl(lang, 'about')}>{x(S.ui.crumbAbout)}</a> / {x(p.name)}</p>
+    <p class="pf__role" style="margin-top:1.375rem">{x(p.profileRole)}</p>
+    <h1 class="h-xl pf__name" data-split>{x(p.name)}</h1>
+    <div class="pf__bio body" set:html={(p.bioHeading ? `<h2 class="svc__sub" style="margin-top:0">${x(p.bioHeading)}</h2>` : '') + ptHtml(x(p.bio), lang, c.articles)}></div>
+    <p class="svc__sub">{x(p.areasHeading)}</p>
+    <ul class="pf__areas">{x(p.areas).map((a: string) => <li>{a}</li>)}</ul>
+    {p.buttons && <p style="margin-top:1.75rem" set:html={p.buttons.map((b: any) => `<a href="${linkHref(lang, b)}" class="btn btn--${b.variant}" data-cursor="${x(b.cursor)}" style="margin-top:0${b.variant === 'white' ? ';border:1px solid var(--line)' : ''}">${x(b.label)}</a>`).join(' ')}></p>}
+    <p class="svc__sub">{x(p.contactHeading)}</p>
+    <dl class="pf__contact">
+      {p.contact.map((r: any) => <div><dt>{x(r.label)}</dt><dd><a href={linkHref(lang, r)} target={r.blank ? '_blank' : undefined} rel={r.blank ? 'noopener' : undefined}>{x(r.text)}</a></dd></div>)}
+    </dl>
+  </div>
+</section>
+<section style="padding-bottom:clamp(5rem,12vh,8.75rem)">
+  <div class="wrap"><p class="kicker">{x(S.ui.meetTeam)}</p></div>
+  <div class="strip" data-cursor={cur('drag')}><TeamStrip lang={lang} people={others.sort((a: any, b: any) => a.teamOrder - b.teamOrder)} cursorRead={cur('readMore')} /></div>
+</section>
+
+</main>
+</Base>

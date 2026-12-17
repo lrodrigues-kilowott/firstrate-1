@@ -1,0 +1,137 @@
+---
+import { getContent, t, imgSrc } from '../lib/content';
+import { pageUrl, linkHref, type Lang } from '../lib/routes';
+import frags from '../lib/frags.json';
+
+interface Props {
+  lang: Lang;
+  kind: 'home' | 'inner';
+  page: string;                 // home|services|about|news|contact|privacy
+  seo: { title: string; description?: string };
+  altUrls: Record<Lang, string>; // same page in the other language
+  current?: 'services' | 'about' | 'news';
+  marquee?: boolean;
+}
+const { lang, kind, page, seo, altUrls, current, marquee = true } = Astro.props;
+const c = await getContent();
+const S = c.settings;
+const ui = (k: string) => t(S.ui[k], lang);
+const cur = (k: string) => t(S.cursor[k], lang);
+const site = S.siteUrl;
+const abs = (p: string) => site + p;
+const home = pageUrl(lang, 'home');
+const nbIsOn = lang === 'no', enIsOn = lang === 'en';
+const jsonld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Firstrate Consulting', url: site + '/', foundingDate: '2021', areaServed: 'NO',
+  address: S.offices.map((o: any) => ({ '@type': 'PostalAddress', addressLocality: o.city, streetAddress: o.street, addressCountry: 'NO' })),
+  knowsAbout: ['Lederrekruttering', 'Executive Search', 'Interimledelse', 'Interimleder', 'Interim CEO', 'Interim CFO', 'Lederutvikling', 'Lederstøtte'] });
+const isHome = kind === 'home';
+const cookieText = lang === 'no' ? { title: 'Informasjonskapsler', text: 'Vi bruker informasjonskapsler for anonym trafikkstatistikk og for å forbedre nettstedet.', more: 'Les mer', decline: 'Avvis', accept: 'Godta' } : { title: 'Cookies', text: 'We use cookies for anonymous traffic statistics and to improve the website.', more: 'Read more', decline: 'Decline', accept: 'Accept' };
+const navLinks = [['services', ui('navServicesLabel')], ['about', ui('navAboutLabel')], ['news', ui('navNewsLabel')]];
+const langLinks = () => `<a href="${altUrls.no}" hreflang="nb" lang="nb"${nbIsOn ? ' class="is-on" aria-current="true"' : ''}>NO</a><a href="${altUrls.en}" hreflang="en" lang="en"${enIsOn ? ' class="is-on" aria-current="true"' : ''}>EN</a>`;
+const logoHref = isHome ? '#top' : home;
+---
+<!doctype html>
+<html lang={lang === 'no' ? 'nb' : 'en'}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{seo.title}</title>
+{seo.description && <meta name="description" content={seo.description}>}
+<link rel="canonical" href={abs(altUrls[lang])}>
+<link rel="alternate" hreflang="nb" href={abs(altUrls.no)}>
+<link rel="alternate" hreflang="en" href={abs(altUrls.en)}>
+<link rel="alternate" hreflang="x-default" href={abs(altUrls.no)}>
+<meta name="theme-color" content="#ffffff">
+{import.meta.env.PUBLIC_FORM_ENDPOINT && <meta name="fr-form-endpoint" content={import.meta.env.PUBLIC_FORM_ENDPOINT}>}
+<meta property="og:title" content={seo.title}>
+{seo.description && <meta property="og:description" content={seo.description}>}
+<meta property="og:locale" content={lang === 'no' ? 'nb_NO' : 'en_GB'}>
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+{isHome && <link rel="preconnect" href="https://videos.pexels.com" />}
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/fluid.css">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/css/extra.css">
+<link rel="stylesheet" href="/assets/css/home-chain.css">
+<link rel="stylesheet" href="/assets/css/misc.css">
+<link rel="stylesheet" href="/assets/css/cookie.css">
+{isHome && <link rel="stylesheet" href="/assets/css/home-moments.css">}
+{isHome && <link rel="stylesheet" href="/assets/css/home-extra.css">}
+<script type="application/ld+json" set:html={jsonld}></script>
+<slot name="head" />
+</head>
+<body>
+<a class="skip" href="#main">{ui('skip')}</a>
+{!isHome && <div class="curtain" aria-hidden="true"><img src="/assets/img/logo-white.webp" alt=""></div>}
+<div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__label"></span><span class="cursor__mark" set:html={frags.cursorMark}></span></div>
+{isHome && <div class="loader" aria-hidden="true"><img src="/assets/img/logo-white.webp" alt=""><span class="loader__bar"><i></i></span></div>}
+
+<header class="nav" id="nav">
+  <nav class="nav__links" aria-label={ui('mainMenuAria')}>
+    {navLinks.map(([k, label]) => <a href={pageUrl(lang, k)} class={!isHome && current === k ? 'is-current' : undefined}>{label}</a>)}
+  </nav>
+  <a href={logoHref} class="nav__logo" aria-label={ui('homeAria')}><img src="/assets/img/logo-bronze.webp" alt="Firstrate" width={isHome ? 112 : 104} height={isHome ? 30 : 28}></a>
+  <div class="nav__right">
+    <span class="lang" role="group" aria-label={ui('langAria')} set:html={langLinks()}></span>
+    <a class="nav__ext" href={S.vacanciesUrl} target="_blank" rel="noopener">{ui('vacancies')}</a>
+    <a class="nav__ext" href={S.registerCvUrl} target="_blank" rel="noopener">{ui('registerCv')}</a>
+    <a href={pageUrl(lang, 'contact')} class="btn btn--dark btn--sm" data-cursor={cur('contact')}>{ui('contactUs')}</a>
+    <button class="nav__burger" aria-expanded="false" aria-controls="mmenu"><span></span><span></span><span class="sr">{ui('menu')}</span></button>
+  </div>
+</header>
+<nav class="mmenu" id="mmenu" aria-label={ui('menuAria')}>
+  <a class="mmenu__main" href={pageUrl(lang, 'services')}>{ui('navServicesLabel')}</a>
+  <div class="mmenu__sub">{S.menuServices.map((m: any) => <a href={pageUrl(lang, 'services', m.anchor)}>{t(m.label, lang)}</a>)}</div>
+  <a class="mmenu__main" href={pageUrl(lang, 'about')}>{ui('navAboutLabel')}</a>
+  <a class="mmenu__main" href={pageUrl(lang, 'news')}>{ui('navNewsLabel')}</a>
+  <a class="mmenu__main" href={pageUrl(lang, 'contact')}>{ui('contactUs')}</a>
+  <div class="mmenu__ext"><a href={S.vacanciesUrl} target="_blank" rel="noopener">{ui('vacancies')}</a><a href={S.registerCvUrl} target="_blank" rel="noopener">{ui('registerCv')}</a></div><span class="lang" role="group" aria-label={ui('langAria')} set:html={langLinks()}></span>
+</nav>
+{isHome && <a class="badge" href="#contact" data-cursor={cur('talk')}><i></i><span>{ui('badge')}</span><b>→</b></a>}
+
+<slot />
+
+{!isHome && marquee && <a class="marquee" href={pageUrl(lang, 'contact')} data-cursor={cur('contact')} aria-label={ui('marqueeAria')}><div class="marquee__row"><span>{ui('marqueeA')}</span><span>{ui('marqueeB')}</span><span>{ui('marqueeA')}</span><span>{ui('marqueeB')}</span><span>{ui('marqueeA')}</span><span>{ui('marqueeB')}</span></div></a>}
+{isHome ? (
+<footer class="footer">
+  <div class="footer__cols wrap">
+    <div><h4>{ui('footOffices')}</h4><p set:html={['Oslo', 'Stavanger', 'Fredrikstad', 'Hønefoss'].join('<br>')}></p></div>
+    <div><h4>{ui('footServices')}</h4><p set:html={S.footerServices.map((m: any) => `<a href="${pageUrl(lang, 'services', m.anchor)}">${t(m.label, lang)}</a>`).join('<br>')}></p></div>
+    <div><h4>{ui('footTalk')}</h4><p><a href={`mailto:${S.email}`}>{S.email}</a><br><a href={`tel:${S.phone}`}>{S.phoneLabel}</a></p></div>
+    <div><h4>{ui('footCompany')}</h4><p><a href={pageUrl(lang, 'about')}>{ui('footPeople')}</a><br><a href={pageUrl(lang, 'privacy')}>{ui('footPrivacy')}</a><br><a href={pageUrl('no', 'home')} hreflang="nb">{ui('otherLang')}</a></p></div>
+  </div>
+  <img class="footer__mark" src="/assets/img/logo-white.webp" alt="Firstrate">
+  <p class="footer__legal wrap"><span>{ui('legal')}</span><span>{ui('footage')}</span><a href="#top" class="totop" aria-label={ui('toTop')} data-cursor={cur('top')} set:html={frags.totop}></a></p>
+</footer>
+) : (
+<footer class="footer">
+  <div class="footer__cols footer__cols--5 wrap">
+    <div><h4>{ui('iFootAbout')}</h4><p><a href={pageUrl(lang, 'about')}>{ui('iFootAboutUs')}</a><br><a href={pageUrl(lang, 'services')}>{ui('iFootServices')}</a><br><a href={pageUrl(lang, 'contact')}>{ui('iFootContact')}</a><br><a href={pageUrl(lang, 'privacy')}>{ui('iFootPrivacy')}</a></p></div>
+    {S.offices.map((o: any) => <div><h4>{t(o.footerLabel, lang)}</h4><p>{o.company}<br>{o.street}</p></div>)}
+  </div>
+  <img class="footer__mark" src="/assets/img/logo-white.webp" alt="Firstrate" loading="lazy">
+  <p class="footer__legal wrap"><span>{ui('iLegal')}</span><a href="#top" class="totop" aria-label={ui('toTop')} data-cursor={cur('top')} set:html={frags.totop}></a></p>
+</footer>
+)}
+<div class="mbar" aria-label={ui('quickAria')}>
+  <a href={`tel:${S.phone}`}>{ui('call')}</a>
+  <a href={`mailto:${S.email}`}>{ui('emailLabel')}</a>
+  <a href={isHome ? '#contact' : pageUrl(lang, 'contact')} class="mbar__main">{isHome ? ui('getInTouch') : ui('mbarMain')}</a>
+</div>
+
+<div class="cookie" role="dialog" aria-label={cookieText.title} data-gtm={import.meta.env.PUBLIC_GTM_ID || ""}>
+  <p>{cookieText.text} <a href={pageUrl(lang, 'privacy', 's4')}>{cookieText.more}</a></p>
+  <div class="cookie__btns"><button type="button" data-cookie="decline">{cookieText.decline}</button><button type="button" data-cookie="accept">{cookieText.accept}</button></div>
+</div>
+<script is:inline src="/assets/js/cookie.js"></script>
+<script is:inline src="/assets/js/form.js"></script>
+<script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+{!isHome && <script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>}
+<script is:inline src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<slot name="scripts" />
+{isHome ? <script is:inline src={`/assets/js/home.js?v=${Date.now()}`}></script> : <script is:inline src={`/assets/js/site.js?v=${Date.now()}`}></script>}
+</body>
+</html>

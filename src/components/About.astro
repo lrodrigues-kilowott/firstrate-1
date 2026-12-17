@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import TeamStrip from './TeamStrip.astro';
+import { getContent, t, imgSrc } from '../lib/content';
+import { pageUrl, type Lang } from '../lib/routes';
+import frags from '../lib/frags.json';
+const { lang } = Astro.props as { lang: Lang };
+const c = await getContent();
+const S = c.settings, P = c.about;
+const x = (v: any) => t(v, lang);
+const cur = (k: string) => x(S.cursor[k]);
+const num = (i: number) => String(i + 1).padStart(2, '0');
+---
+<Base lang={lang} kind="inner" page="about" current="about" seo={{ title: x(P.seo.title), description: x(P.seo.description) }} altUrls={{ no: pageUrl('no', 'about'), en: pageUrl('en', 'about') }}>
+<main id="main">
+<span id="top"></span>
+
+<section class="ph">
+  <p class="kicker">{x(P.kicker)}</p>
+  <h1 class="h-xl ph__h" data-split>{x(P.title)}</h1>
+  <div class="ph__row"><p class="ph__crumbs"><a href={pageUrl(lang, 'home')}>{x(S.ui.crumbHome)}</a> / {x(P.crumb)}</p></div>
+</section>
+<figure class="ph__media"><img src={imgSrc(P.heroImage)} alt={x(P.heroImage.alt)} style={`object-position:${P.heroImage.objectPosition}`}></figure>
+
+<section class="sec">
+  <div class="ed">
+    <div><p class="kicker">{x(P.intro.kicker)}</p><p class="lead" data-ink>{x(P.intro.lead)}</p></div>
+    <div class="body">{x(P.intro.paras).map((p: string) => <p class="rv">{p}</p>)}</div>
+  </div>
+</section>
+
+<section class="sec sec--tight">
+  <p class="kicker">{x(P.people.kicker)}</p>
+  <div class="ed">
+    <h2 class="h-l" data-split>{x(P.people.heading)}</h2>
+    <div class="body"><p class="rv">{x(P.people.text)}</p></div>
+  </div>
+  <div class="offices">{S.offices.map((o: any, i: number) => <div class="office"><span class="office__n">{num(i)}</span><div><p class="office__city">{o.city}</p><p class="office__addr">{o.company}<br>{o.street}</p></div></div>)}</div>
+  <div class="team"><TeamStrip lang={lang} people={[...c.people].sort((a: any, b: any) => a.teamOrder - b.teamOrder)} cursorRead={cur('readMore')} /></div>
+</section>
+
+<section class="panel-dark dark">
+  <Fragment set:html={frags.quote} />
+  <p class="quote" data-ink>{x(P.quote)}</p>
+</section>
+<div style="height:clamp(5rem,12vh,8.75rem)"></div>
+
+</main>
+</Base>

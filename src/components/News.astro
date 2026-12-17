@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { getContent, t, imgSrc } from '../lib/content';
+import { pageUrl, articleUrl, type Lang } from '../lib/routes';
+import { dateFmt } from '../lib/render';
+const { lang } = Astro.props as { lang: Lang };
+const c = await getContent();
+const S = c.settings, P = c.news;
+const x = (v: any) => t(v, lang);
+const cur = (k: string) => x(S.cursor[k]);
+---
+<Base lang={lang} kind="inner" page="news" current="news" seo={{ title: x(P.seo.title), description: x(P.seo.description) }} altUrls={{ no: pageUrl('no', 'news'), en: pageUrl('en', 'news') }}>
+<main id="main">
+<span id="top"></span>
+
+<section class="ph">
+  <h1 class="h-xl ph__h" data-split>{x(P.title)}</h1>
+  <div class="ph__row"><p class="ph__crumbs"><a href={pageUrl(lang, 'home')}>{x(S.ui.crumbHome)}</a> / {x(P.crumb)}</p></div>
+</section>
+<section class="sec">
+  <div class="news-list">
+    {c.articles.map((a: any) => { const au = c.person(a.author); return (
+    <a class="news-card rv" href={articleUrl(lang, a)} data-cursor={cur('read')}>
+      <div class="news-card__img"><img src={imgSrc(a.cardImage)} alt={x(a.cardImage.alt)}></div>
+      <div class="news-card__body">
+        <p class="news-card__meta"><img src={imgSrc(au.image)} alt="">{x(au.name)} · {dateFmt(a.publishedAt)}</p>
+        <h2 class="h-m">{x(a.title)}</h2>
+        <span class="tm__more">{x(a.readMore)}</span>
+      </div>
+    </a>); })}
+  </div>
+</section>
+
+</main>
+</Base>

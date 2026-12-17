@@ -1,0 +1,8 @@
+---
+import { t, imgSrc, getContent } from '../lib/content';
+import { personUrl, type Lang } from '../lib/routes';
+const { lang, people, cursorRead, cursorDrag, wrapperClass = 'strip', containerTag } = Astro.props as any;
+const x = (v: any) => t(v, lang);
+const tel = (p: any) => p.phone ? `<a href="tel:${p.phone}">${p.phoneLabel ? x(p.phoneLabel) : p.phone}</a>` : '';
+---
+{people.map((p: any) => <div class="tm">{p.hasPage ? <a class="tm__img" href={personUrl(lang, p.slug.current)} data-cursor={cursorRead}><img src={imgSrc(p.image)} alt={x(p.image.alt)} loading="lazy"></a> : <div class="tm__img"><img src={imgSrc(p.image)} alt={x(p.image.alt)} loading="lazy"></div>}{p.hasPage ? <p class="tm__name"><a href={personUrl(lang, p.slug.current)} style="text-decoration:none">{x(p.name)}</a></p> : <p class="tm__name">{x(p.name)}</p>}<p class="tm__role">{x(p.teamRole)}</p><p class="tm__c" set:html={[p.phone ? `<a href="tel:${p.phone}">${p.phoneLabel}</a>` : '', p.email ? `<a href="mailto:${p.email}">${p.email}</a>` : ''].filter(Boolean).join('<br>')}></p>{p.hasPage && <a class="tm__more" href={personUrl(lang, p.slug.current)}>{x(p.readMore)}</a>}</div>)}

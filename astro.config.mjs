@@ -11,7 +11,7 @@ const redirects = {
 };
 
 export default defineConfig({
-  site: 'https://www.firstrate.no',
+  site: (process.env.SITE_URL || 'https://www.firstrate.no').replace(/\/+$/, ''),
   output: 'static',
   trailingSlash: 'always',
   build: { format: 'directory' },

@@ -2,6 +2,7 @@
 import { getContent, t, imgSrc } from '../lib/content';
 import { pageUrl, linkHref, type Lang } from '../lib/routes';
 import frags from '../lib/frags.json';
+import { SITE_URL, IS_PRODUCTION, abs } from '../lib/env';
 
 interface Props {
   lang: Lang;
@@ -11,14 +12,14 @@ interface Props {
   altUrls: Record<Lang, string>; // same page in the other language
   current?: 'services' | 'about' | 'news';
   marquee?: boolean;
+  ogImage?: string;
 }
-const { lang, kind, page, seo, altUrls, current, marquee = true } = Astro.props;
+const { lang, kind, page, seo, altUrls, current, marquee = true, ogImage = '/assets/og/default.jpg' } = Astro.props;
 const c = await getContent();
 const S = c.settings;
 const ui = (k: string) => t(S.ui[k], lang);
 const cur = (k: string) => t(S.cursor[k], lang);
-const site = S.siteUrl;
-const abs = (p: string) => site + p;
+const site = SITE_URL;
 const home = pageUrl(lang, 'home');
 const nbIsOn = lang === 'no', enIsOn = lang === 'en';
 const jsonld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Firstrate Consulting', url: site + '/', foundingDate: '2021', areaServed: 'NO',
@@ -38,15 +39,27 @@ const logoHref = isHome ? '#top' : home;
 <title>{seo.title}</title>
 {seo.description && <meta name="description" content={seo.description}>}
 <link rel="canonical" href={abs(altUrls[lang])}>
-<link rel="alternate" hreflang="nb" href={abs(altUrls.no)}>
+<link rel="alternate" hreflang="nb-NO" href={abs(altUrls.no)}>
 <link rel="alternate" hreflang="en" href={abs(altUrls.en)}>
 <link rel="alternate" hreflang="x-default" href={abs(altUrls.no)}>
+{!IS_PRODUCTION && <meta name="robots" content="noindex, nofollow">}
 <meta name="theme-color" content="#ffffff">
 {import.meta.env.PUBLIC_FORM_ENDPOINT && <meta name="fr-form-endpoint" content={import.meta.env.PUBLIC_FORM_ENDPOINT}>}
+<meta property="og:site_name" content="Firstrate Consulting">
+<meta property="og:type" content="website">
+<meta property="og:url" content={abs(altUrls[lang])}>
 <meta property="og:title" content={seo.title}>
 {seo.description && <meta property="og:description" content={seo.description}>}
 <meta property="og:locale" content={lang === 'no' ? 'nb_NO' : 'en_GB'}>
-<meta property="og:type" content="website">
+<meta property="og:locale:alternate" content={lang === 'no' ? 'en_GB' : 'nb_NO'}>
+<meta property="og:image" content={abs(ogImage)}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={seo.title}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={seo.title}>
+{seo.description && <meta name="twitter:description" content={seo.description}>}
+<meta name="twitter:image" content={abs(ogImage)}>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 {isHome && <link rel="preconnect" href="https://videos.pexels.com" />}

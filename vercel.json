@@ -1,0 +1,115 @@
+{
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/kontaktoss",
+      "destination": "/kontakt/",
+      "permanent": true
+    },
+    {
+      "source": "/kontaktoss/",
+      "destination": "/kontakt/",
+      "permanent": true
+    },
+    {
+      "source": "/personvernerklring",
+      "destination": "/personvern/",
+      "permanent": true
+    },
+    {
+      "source": "/personvernerklring/",
+      "destination": "/personvern/",
+      "permanent": true
+    },
+    {
+      "source": "/nyheter/rekruttering-en-strategisk-nkkel-i-gode-og-drlige-tider",
+      "destination": "/nyheter/rekruttering/",
+      "permanent": true
+    },
+    {
+      "source": "/nyheter/rekruttering-en-strategisk-nkkel-i-gode-og-drlige-tider/",
+      "destination": "/nyheter/rekruttering/",
+      "permanent": true
+    },
+    {
+      "source": "/mats",
+      "destination": "/om-firstrate/mats/",
+      "permanent": true
+    },
+    {
+      "source": "/mats/",
+      "destination": "/om-firstrate/mats/",
+      "permanent": true
+    },
+    {
+      "source": "/linda",
+      "destination": "/om-firstrate/linda/",
+      "permanent": true
+    },
+    {
+      "source": "/linda/",
+      "destination": "/om-firstrate/linda/",
+      "permanent": true
+    },
+    {
+      "source": "/lee",
+      "destination": "/om-firstrate/lee/",
+      "permanent": true
+    },
+    {
+      "source": "/lee/",
+      "destination": "/om-firstrate/lee/",
+      "permanent": true
+    },
+    {
+      "source": "/christopher",
+      "destination": "/om-firstrate/christopher/",
+      "permanent": true
+    },
+    {
+      "source": "/christopher/",
+      "destination": "/om-firstrate/christopher/",
+      "permanent": true
+    },
+    {
+      "source": "/martine",
+      "destination": "/om-firstrate/martine/",
+      "permanent": true
+    },
+    {
+      "source": "/martine/",
+      "destination": "/om-firstrate/martine/",
+      "permanent": true
+    },
+    {
+      "source": "/wendy",
+      "destination": "/om-firstrate/wendy/",
+      "permanent": true
+    },
+    {
+      "source": "/wendy/",
+      "destination": "/om-firstrate/wendy/",
+      "permanent": true
+    },
+    {
+      "source": "/anne-may",
+      "destination": "/om-firstrate/anne-may/",
+      "permanent": true
+    },
+    {
+      "source": "/anne-may/",
+      "destination": "/om-firstrate/anne-may/",
+      "permanent": true
+    },
+    {
+      "source": "/monica",
+      "destination": "/om-firstrate/monica/",
+      "permanent": true
+    },
+    {
+      "source": "/monica/",
+      "destination": "/om-firstrate/monica/",
+      "permanent": true
+    }
+  ]
+}

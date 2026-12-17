@@ -1,0 +1,16 @@
+{
+  "_note": "Old firstrate.no path -> new path. 301 (permanent). TODO(client): the full list of old URLs is still to be supplied; the entries below are the ones known from the approved prototype. Run `npm run redirects` after editing.",
+  "redirects": [
+    { "from": "/kontaktoss", "to": "/kontakt/" },
+    { "from": "/personvernerklring", "to": "/personvern/" },
+    { "from": "/nyheter/rekruttering-en-strategisk-nkkel-i-gode-og-drlige-tider", "to": "/nyheter/rekruttering/" },
+    { "from": "/mats", "to": "/om-firstrate/mats/" },
+    { "from": "/linda", "to": "/om-firstrate/linda/" },
+    { "from": "/lee", "to": "/om-firstrate/lee/" },
+    { "from": "/christopher", "to": "/om-firstrate/christopher/" },
+    { "from": "/martine", "to": "/om-firstrate/martine/" },
+    { "from": "/wendy", "to": "/om-firstrate/wendy/" },
+    { "from": "/anne-may", "to": "/om-firstrate/anne-may/" },
+    { "from": "/monica", "to": "/om-firstrate/monica/" }
+  ]
+}

@@ -10,7 +10,8 @@
     "seed:build": "node scripts/build-seed.mjs",
     "studio": "cd studio && npm run dev",
     "seed:import": "node --env-file=.env scripts/import-sanity.mjs",
-    "verify": "node scripts/verify.mjs"
+    "verify": "node scripts/verify.mjs",
+    "redirects": "node scripts/gen-vercel-json.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

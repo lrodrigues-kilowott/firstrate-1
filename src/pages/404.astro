@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { pageUrl } from '../lib/routes';
+// One 404 for both languages (static hosts serve a single /404.html with a real 404 status).
+const t = {
+  no: { kicker: '404', h1: 'Vi fant ikke siden', text: 'Siden du leter etter finnes ikke, eller den er flyttet. Prøv en av disse i stedet:', services: 'Se våre tjenester', contact: 'Ta kontakt', home: 'Til forsiden', en: 'English version' },
+  en: { h1: 'Page not found', text: 'The page you are looking for does not exist or has moved. Try one of these instead:', services: 'See our services', contact: 'Contact us', home: 'Back to the home page' },
+};
+---
+<Base lang="no" kind="inner" page="404" seo={{ title: 'Siden finnes ikke | Firstrate', description: 'Siden ble ikke funnet. Gå til tjenester, kontakt eller forsiden.' }} altUrls={{ no: '/', en: '/en/' }} marquee={false}>
+<Fragment slot="head"><meta name="robots" content="noindex, follow"></Fragment>
+<main id="main">
+<span id="top"></span>
+<section class="ph">
+  <p class="kicker">{t.no.kicker}</p>
+  <h1 class="h-xl ph__h" data-split>{t.no.h1}</h1>
+  <div class="ph__row"><p class="ph__lead">{t.no.text}</p></div>
+</section>
+<section class="sec">
+  <div class="body">
+    <p><a href={pageUrl('no', 'services')} class="btn btn--dark">{t.no.services}</a> <a href={pageUrl('no', 'contact')} class="btn btn--white" style="border:1px solid var(--line)">{t.no.contact}</a> <a href={pageUrl('no', 'home')} class="btn btn--white" style="border:1px solid var(--line)">{t.no.home}</a></p>
+    <p style="margin-top:2.5rem" lang="en"><b>{t.en.h1}.</b> {t.en.text}</p>
+    <p lang="en"><a href={pageUrl('en', 'services')}>{t.en.services}</a> · <a href={pageUrl('en', 'contact')}>{t.en.contact}</a> · <a href={pageUrl('en', 'home')}>{t.en.home}</a></p>
+  </div>
+</section>
+</main>
+</Base>

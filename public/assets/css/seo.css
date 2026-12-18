@@ -49,3 +49,7 @@
 .addr-list h2.fh{font-size:max(0.8125rem,12px);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--bronze);margin-bottom:0.375rem;line-height:inherit;font-family:inherit}
 /* logo images carry width/height attributes; CSS fixes the width, so keep the aspect ratio */
 .loader img,.curtain img,.footer__mark,.mf-word{height:auto}
+/* loader / transition logo: larger than the prototype's 9.375rem / 7.5rem at the client's request (height follows the aspect ratio) */
+.loader img{width:15rem}
+.loader__bar{width:15rem}
+.curtain img{width:12rem}

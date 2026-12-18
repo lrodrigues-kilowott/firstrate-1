@@ -13,7 +13,7 @@
   },
   "homeRole": {
    "no": "Grunnlegger og daglig leder · Stavanger",
-   "en": "Founding Partner & CEO · Stavanger"
+   "en": "Founder and Managing Director · Stavanger"
   },
   "image": {
    "_type": "image",
@@ -32,7 +32,7 @@
   "teamOrder": 1,
   "teamRole": {
    "no": "Grunnlegger og daglig leder",
-   "en": "Senior Adviser, Partner & CEO"
+   "en": "Founder and Managing Director"
   },
   "readMore": {
    "no": "Les mer",
@@ -43,7 +43,7 @@
   "hasPage": true,
   "profileRole": {
    "no": "GRUNNLEGGER OG DAGLIG LEDER",
-   "en": "FOUNDING PARTNER & CEO, STAVANGER"
+   "en": "FOUNDER AND MANAGING DIRECTOR"
   },
   "bio": {
    "no": [
@@ -135,56 +135,84 @@
    "en": [
     {
      "_type": "block",
-     "_key": "k1i",
+     "_key": "umatse0",
      "style": "normal",
      "markDefs": [],
      "children": [
       {
        "_type": "span",
-       "_key": "k1h",
-       "text": "Mats Løstegård founded Firstrate Consulting in 2021 on a clear premise: a company’s greatest asset is the people who work there. That is why he has built a consultancy that adds real value, with real people, through advisory services in recruitment, organisational development and leadership.",
+       "_key": "umatse0s",
+       "text": "Mats Løstegård is the founder and managing director of Firstrate Consulting. He has extensive experience in Executive Search, leadership and senior leadership recruitment, strategic advisory and business development.",
        "marks": []
       }
      ]
     },
     {
      "_type": "block",
-     "_key": "k1k",
+     "_key": "umatse1",
      "style": "normal",
      "markDefs": [],
      "children": [
       {
        "_type": "span",
-       "_key": "k1j",
-       "text": "Mats has broad experience of executive and specialist recruitment, particularly in energy and greentech. He has worked with both the traditional oil and gas industry and renewable energy sources such as solar, hydropower, ammonia and hydrogen. He has also supported a number of technology-driven growth companies in the Stavanger region, recruiting for operational and commercial senior executive roles, project managers and specialists across a range of engineering disciplines.",
+       "_key": "umatse1s",
+       "text": "As an experienced business developer, entrepreneur and business leader, Mats combines strong commercial understanding with deep expertise in people, organisation and leadership. He supports owners, boards and senior leaders in one of their most important decisions: identifying and attracting leaders who can turn strategic ambitions into measurable results and long-term value creation.",
        "marks": []
       }
      ]
     },
     {
      "_type": "block",
-     "_key": "k1m",
+     "_key": "umatse2",
      "style": "normal",
      "markDefs": [],
      "children": [
       {
        "_type": "span",
-       "_key": "k1l",
-       "text": "Before founding Firstrate Consulting, Mats spent several years as a headhunter, and before that as a commercial pilot with both SAS and Air Atlanta Icelandic. He has a cross-disciplinary background with international experience from the USA, Asia and the Middle East. He holds a Bachelor’s in International Marketing from BI and Fudan University in Shanghai, and trained as a pilot at Luftfartsskolen and Hillsboro Aviation in Portland, Oregon.",
+       "_key": "umatse2s",
+       "text": "Mats established Firstrate Consulting in 2021 with a clear conviction: the greatest asset of a company is the people who work there. On that basis he has built a consultancy that helps clients create real value through genuine human insight.",
        "marks": []
       }
      ]
     },
     {
      "_type": "block",
-     "_key": "k1o",
+     "_key": "umatse3",
      "style": "normal",
      "markDefs": [],
      "children": [
       {
        "_type": "span",
-       "_key": "k1n",
-       "text": "Mats is certified in ability, personality, behavioural and motivation analysis from Master People, and combines an analytical approach with practical leadership experience and a genuine interest in the people behind the results.",
+       "_key": "umatse3s",
+       "text": "His primary field is Executive Search for strategically important leadership positions. He has broad industry experience, with particular insight into energy, industry, technology and growth companies.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "umatse4",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "umatse4s",
+       "text": "Before establishing Firstrate Consulting, Mats worked with Executive Search for several years. Earlier in his career he was a commercial pilot with SAS and Air Atlanta Icelandic. This multidisciplinary background has given him a calm and analytical approach, a strong international perspective and experience from the USA, Asia and the Middle East.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "umatse5",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "umatse5s",
+       "text": "Mats holds a bachelor’s degree in international marketing from BI Norwegian Business School, including studies at Fudan University in Shanghai. He also has pilot training from Luftfartsskolen and Hillsboro Aviation in Portland, Oregon. In addition, he is certified by Master People in ability, personality, behaviour and motivation assessments.",
        "marks": []
       }
      ]
@@ -193,7 +221,7 @@
   },
   "areasHeading": {
    "no": "Kjernekompetanse:",
-   "en": "Mats’s service areas:"
+   "en": "Core competence:"
   },
   "areas": {
    "no": [
@@ -203,9 +231,10 @@
     "Forretningsutvikling"
    ],
    "en": [
-    "Leadership recruitment",
     "Executive Search",
-    "Talent Acquisition"
+    "Senior leadership recruitment",
+    "Strategic advisory",
+    "Business development"
    ]
   },
   "contactHeading": {
@@ -278,7 +307,7 @@
   },
   "homeRole": {
    "no": "Seniorrådgiver, partner, medeier og kommersiell leder",
-   "en": "Partner & CCO"
+   "en": "Senior Adviser, Partner, Co-owner and Commercial Lead"
   },
   "image": {
    "_type": "image",
@@ -297,7 +326,7 @@
   "teamOrder": 2,
   "teamRole": {
    "no": "Seniorrådgiver, partner, medeier og kommersiell leder",
-   "en": "Senior Adviser, Partner & CCO"
+   "en": "Senior Adviser, Partner, Co-owner and Commercial Lead"
   },
   "readMore": {
    "no": "Les mer",
@@ -306,7 +335,7 @@
   "hasPage": true,
   "profileRole": {
    "no": "SENIORRÅDGIVER, PARTNER, MEDEIER OG KOMMERSIELL LEDER",
-   "en": "SENIOR ADVISER, PARTNER & CCO"
+   "en": "SENIOR ADVISER, PARTNER, CO-OWNER AND COMMERCIAL LEAD"
   },
   "bio": {
    "no": [
@@ -384,56 +413,70 @@
    "en": [
     {
      "_type": "block",
-     "_key": "k1q",
+     "_key": "ulindae0",
      "style": "normal",
      "markDefs": [],
      "children": [
       {
        "_type": "span",
-       "_key": "k1p",
-       "text": "I am a headhunter, business developer, leader and partner at Firstrate. What drives me is understanding what makes people grow, and what makes organisations develop.",
+       "_key": "ulindae0s",
+       "text": "Linda Lillebø is a senior adviser, partner, co-owner and commercial lead at Firstrate Consulting. She plays a central role in the company’s commercial development while also supporting clients with leadership and senior leadership recruitment, leadership development and strategic business development.",
        "marks": []
       }
      ]
     },
     {
      "_type": "block",
-     "_key": "k1s",
+     "_key": "ulindae1",
      "style": "normal",
      "markDefs": [],
      "children": [
       {
        "_type": "span",
-       "_key": "k1r",
-       "text": "I look for more than someone who fits a job description. I look for people who can add something: direction when it is unclear, courage when something needs to change, and the ability to make others better. As a business developer, I am also focused on spotting opportunities, matching needs with the right solutions and creating lasting value.",
+       "_key": "ulindae1s",
+       "text": "Linda has broad leadership experience from banking and finance, media, sales and recruitment. Among other roles she has been a bank manager, sales director, senior project manager and managing director. She has led teams, developed new business areas and driven major change and implementation processes. She has also founded and built her own recruitment agency, which has given her valuable experience of the recruitment profession, entrepreneurship and business development.",
        "marks": []
       }
      ]
     },
     {
      "_type": "block",
-     "_key": "k1u",
+     "_key": "ulindae2",
      "style": "normal",
      "markDefs": [],
      "children": [
       {
        "_type": "span",
-       "_key": "k1t",
-       "text": "To succeed, I need to understand more than the role. I listen, ask and challenge to get close to the people, the culture and the ambitions. That takes thoroughness, but also warmth. When people are properly met, we have better conversations, and make wiser decisions.",
+       "_key": "ulindae2s",
+       "text": "She combines a sharp commercial eye with warmth and a genuine interest in the people she meets. Her experience from both leadership and adviser roles means she quickly understands the client’s situation, asks the questions that move the process forward, and sees the connection between strategy, organisation and leadership.",
        "marks": []
       }
      ]
     },
     {
      "_type": "block",
-     "_key": "k1w",
+     "_key": "ulindae3",
      "style": "normal",
      "markDefs": [],
      "children": [
       {
        "_type": "span",
-       "_key": "k1v",
-       "text": "I don’t believe people should fit in everywhere. They should find a place where they can make a difference.",
+       "_key": "ulindae3s",
+       "text": "Linda is known for being clear, energetic and direct, while creating safety and trust. She challenges when necessary, creates momentum and thrives when ambitions are to be turned into concrete results.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "ulindae4",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "ulindae4s",
+       "text": "Linda has education in economics and marketing from BI Norwegian Business School. She is certified in Master’s psychometric testing tools for recruitment, and in EASI for mapping behavioural and motivational styles in leadership and team development.",
        "marks": []
       }
      ]
@@ -446,7 +489,7 @@
   },
   "areasHeading": {
    "no": "Kjernekompetanse:",
-   "en": "Linda’s service areas:"
+   "en": "Core competence:"
   },
   "areas": {
    "no": [
@@ -456,8 +499,9 @@
     "Forretningsutvikling"
    ],
    "en": [
-    "Executive Search",
-    "Leadership recruitment",
+    "Leadership and senior leadership recruitment",
+    "Leadership development",
+    "Commercial strategy",
     "Business development"
    ]
   },
@@ -500,19 +544,19 @@
   },
   "order": 3,
   "name": {
-   "no": "Lee Harald Aas",
-   "en": "Lee Harald Aas"
+   "no": "Lee Harald",
+   "en": "Lee Harald"
   },
   "homeRole": {
    "no": "Seniorrådgiver · Oslo og Fredrikstad",
-   "en": "Partner · Oslo & Fredrikstad"
+   "en": "Senior Adviser · Oslo and Fredrikstad"
   },
   "image": {
    "_type": "image",
    "localSrc": "Teamet2.webp",
    "alt": {
-    "no": "Lee Harald Aas, Senior rådgiver, Partner",
-    "en": "Lee Harald Aas, Senior Adviser, Partner"
+    "no": "Lee Harald, Seniorrådgiver",
+    "en": "Lee Harald, Senior Adviser"
    }
   },
   "homeCta": "email",
@@ -524,7 +568,7 @@
   "teamOrder": 3,
   "teamRole": {
    "no": "Seniorrådgiver",
-   "en": "Senior Adviser, Partner"
+   "en": "Senior Adviser"
   },
   "readMore": {
    "no": "Les mer",
@@ -535,7 +579,7 @@
   "hasPage": true,
   "profileRole": {
    "no": "SENIORRÅDGIVER",
-   "en": "SENIOR ADVISER, OSLO / HEAD OF OFFICE, FREDRIKSTAD"
+   "en": "SENIOR ADVISER"
   },
   "bio": {
    "no": [
@@ -585,28 +629,42 @@
    "en": [
     {
      "_type": "block",
-     "_key": "k1y",
+     "_key": "uleee0",
      "style": "normal",
      "markDefs": [],
      "children": [
       {
        "_type": "span",
-       "_key": "k1x",
-       "text": "Lee Harald has more than 14 years’ experience in recruitment, Talent Acquisition and operational management. He has helped organisations in both the private and public sectors attract key technical and strategic talent, and specialises in Executive Search for leadership, specialist and technology-heavy roles in complex organisations.",
+       "_key": "uleee0s",
+       "text": "Lee Harald has more than 14 years of experience in recruitment, Talent Acquisition and operational management. He has helped organisations in both the private and public sectors attract technical and strategic key competence, and specialises in Executive Search for leadership, specialist and technology-heavy roles in complex organisations.",
        "marks": []
       }
      ]
     },
     {
      "_type": "block",
-     "_key": "k20",
+     "_key": "uleee1",
      "style": "normal",
      "markDefs": [],
      "children": [
       {
        "_type": "span",
-       "_key": "k1z",
-       "text": "As a senior adviser at Firstrate, Lee Harald helps growing companies secure the right expertise at strategic levels. Through targeted searches and close collaboration with management and boards, he delivers lasting appointments that strengthen competitiveness and organisational development, with quality, pace and precision.",
+       "_key": "uleee1s",
+       "text": "As a senior adviser at Firstrate Consulting, Lee Harald helps growing companies secure the right competence at strategically important levels. Through targeted searches and close cooperation with management and the board, he contributes to lasting recruitments that strengthen competitiveness and organisational development.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "uleee2",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "uleee2s",
+       "text": "His way of working combines quality, pace and precision. By getting thoroughly acquainted with the organisation’s strategy, culture and needs, he identifies candidates who can create value from day one and contribute over time.",
        "marks": []
       }
      ]
@@ -615,7 +673,7 @@
   },
   "areasHeading": {
    "no": "Kjernekompetanse:",
-   "en": "Lee’s service areas:"
+   "en": "Core competence:"
   },
   "areas": {
    "no": [
@@ -625,9 +683,10 @@
     "Spesialistroller og teknologitunge organisasjoner"
    ],
    "en": [
-    "Recruitment",
     "Executive Search",
-    "Talent Acquisition"
+    "Talent Acquisition",
+    "Leadership recruitment",
+    "Specialist roles and technology-heavy organisations"
    ]
   },
   "contactHeading": {
@@ -677,8 +736,8 @@
   ],
   "seo": {
    "title": {
-    "no": "Lee Harald Aas — Firstrate",
-    "en": "Lee Harald Aas – Firstrate"
+    "no": "Lee Harald — Firstrate",
+    "en": "Lee Harald – Firstrate"
    },
    "description": {
     "no": "Lee Harald har over 14 års erfaring innen rekruttering, Talent Acquisition og operativ ledelse. Han har bistått virksomheter i både privat og offentlig sek",
@@ -1101,7 +1160,7 @@
   },
   "homeRole": {
    "no": "Seniorrådgiver · Oslo og Hønefoss",
-   "en": "Senior Adviser · Oslo & Hønefoss"
+   "en": "Senior Adviser · Oslo and Hønefoss"
   },
   "image": {
    "_type": "image",
@@ -1131,7 +1190,7 @@
   "hasPage": true,
   "profileRole": {
    "no": "SENIORRÅDGIVER",
-   "en": "SENIOR ADVISER, OSLO / HEAD OF OFFICE, HØNEFOSS"
+   "en": "SENIOR ADVISER"
   },
   "bio": {
    "no": [
@@ -1209,56 +1268,70 @@
    "en": [
     {
      "_type": "block",
-     "_key": "k2a",
+     "_key": "uwendye0",
      "style": "normal",
      "markDefs": [],
      "children": [
       {
        "_type": "span",
-       "_key": "k29",
-       "text": "Wendy Skjellnan has more than 20 years’ experience as an adviser in executive recruitment, organisational development and change management. She has a solid background in HR at international companies in industry, retail and staffing, and has supported organisations in both the public and private sectors, including finance, government directorates, health-related fields, and building and construction.",
+       "_key": "uwendye0s",
+       "text": "Wendy Skjellnan has more than 20 years of experience as an adviser in leadership recruitment, organisational development and change management. She has a solid HR background from international companies in industry, retail and staffing, and has supported organisations in both the public and private sectors, including finance, government directorates, health-related fields and construction.",
        "marks": []
       }
      ]
     },
     {
      "_type": "block",
-     "_key": "k2c",
+     "_key": "uwendye1",
      "style": "normal",
      "markDefs": [],
      "children": [
       {
        "_type": "span",
-       "_key": "k2b",
-       "text": "Wendy has led or advised on development processes in organisations during acquisitions, downsizing and restructuring, and has extensive experience developing leaders and teams, as well as individual coaching and advice. She has substantial board experience and has helped clients put together well-functioning, complementary boards.",
+       "_key": "uwendye1s",
+       "text": "She has led and advised on organisational development processes linked to acquisitions, downsizing and major restructurings. Wendy also has long experience in developing leaders and teams, individual coaching and leadership advice. Her broad board experience makes her well equipped to help clients put together effective and complementary boards with the right balance of competence and perspectives.",
        "marks": []
       }
      ]
     },
     {
      "_type": "block",
-     "_key": "k2e",
+     "_key": "uwendye2",
      "style": "normal",
      "markDefs": [],
      "children": [
       {
        "_type": "span",
-       "_key": "k2d",
-       "text": "At Firstrate, she works on executive recruitment and development processes that strengthen individuals, teams and organisations alike. We believe Wendy’s long and broad experience across different industries is her strength. She is known as an honest, loyal adviser who listens. She is a relationship builder who inspires trust. Sustainability and diversity are her focus areas, and she does a great deal of work helping women into leadership.",
+       "_key": "uwendye2s",
+       "text": "At Firstrate Consulting, Wendy works with leadership recruitment and development processes that strengthen individuals, teams and organisations. Her long and broad experience from different industries means she can see complex challenges from several perspectives and turn insight into practical progress.",
        "marks": []
       }
      ]
     },
     {
      "_type": "block",
-     "_key": "k2g",
+     "_key": "uwendye3",
      "style": "normal",
      "markDefs": [],
      "children": [
       {
        "_type": "span",
-       "_key": "k2f",
-       "text": "Wendy Skjellnan is a psychotherapist trained at the Norwegian Gestalt Institute University College and holds various further qualifications. She has studied administration and board competence at BI in Oslo and is certified in several recognised tools.",
+       "_key": "uwendye3s",
+       "text": "Wendy is known as an honest, loyal and attentive adviser. She builds strong relationships, creates trust and combines presence with clear advice. Sustainability and diversity are central focus areas in her work, with a particular commitment to getting more women into leadership roles.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "uwendye4",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "uwendye4s",
+       "text": "Wendy is a trained psychotherapist from the Norwegian Gestalt Institute University College and has completed several further education programmes. She has also studied administrative subjects and board competence at BI Norwegian Business School and is certified in several recognised assessment and development tools.",
        "marks": []
       }
      ]
@@ -1267,7 +1340,7 @@
   },
   "areasHeading": {
    "no": "Kjernekompetanse:",
-   "en": "Wendy’s service areas:"
+   "en": "Core competence:"
   },
   "areas": {
    "no": [
@@ -1278,10 +1351,11 @@
     "Leder- og teamutvikling"
    ],
    "en": [
+    "Leadership recruitment",
     "Organisational development",
-    "Leadership development",
-    "Executive recruitment",
-    "Management for Hire."
+    "Change management",
+    "Board composition",
+    "Leadership and team development"
    ]
   },
   "contactHeading": {
@@ -1590,7 +1664,7 @@
   },
   "homeRole": {
    "no": "Seniorrådgiver - leder- og organisasjonsutvikling",
-   "en": "Affiliated Senior Adviser · Leader Support"
+   "en": "Senior Adviser – Leadership and Organisational Development"
   },
   "image": {
    "_type": "image",
@@ -1608,7 +1682,7 @@
   "teamOrder": 9,
   "teamRole": {
    "no": "Seniorrådgiver - leder- og organisasjonsutvikling",
-   "en": "Affiliated senior adviser at Firstrate Consulting"
+   "en": "Senior Adviser – Leadership and Organisational Development"
   },
   "readMore": {
    "no": "Les mer",
@@ -1617,7 +1691,7 @@
   "hasPage": true,
   "profileRole": {
    "no": "SENIORRÅDGIVER - LEDER- OG ORGANISASJONSUTVIKLING",
-   "en": "AFFILIATED SENIOR ADVISER IN LEADERSHIP DEVELOPMENT AND LEADER SUPPORT"
+   "en": "SENIOR ADVISER – LEADERSHIP AND ORGANISATIONAL DEVELOPMENT"
   },
   "bio": {
    "no": [
@@ -1681,56 +1755,56 @@
    "en": [
     {
      "_type": "block",
-     "_key": "k2q",
+     "_key": "umonicae0",
      "style": "normal",
      "markDefs": [],
      "children": [
       {
        "_type": "span",
-       "_key": "k2p",
-       "text": "Monica helps leaders develop the confidence, clarity and capacity to stand firm in demanding roles. She works with leadership, self-leadership, communication and handling pressure, always with the aim of turning insight into concrete change in everyday working life.",
+       "_key": "umonicae0s",
+       "text": "Monica Drage-Bergli has more than 20 years of experience in management, sales and human development. At Firstrate she supports leaders, leadership teams and organisations with leadership and organisational development, performance development and strategic change processes.",
        "marks": []
       }
      ]
     },
     {
      "_type": "block",
-     "_key": "k2s",
+     "_key": "umonicae1",
      "style": "normal",
      "markDefs": [],
      "children": [
       {
        "_type": "span",
-       "_key": "k2r",
-       "text": "With more than 20 years’ experience in leadership roles in the private and public sectors, Monica combines practical leadership experience with professional expertise in mental training and development processes. She supports both new and experienced leaders, individually and as part of larger leadership and organisational development programmes.",
+       "_key": "umonicae1s",
+       "text": "She has broad operational and commercial leadership experience, with 17 years as a sales director and six years as a managing director. As the founder of Utviklingscoach, she has developed and delivered leadership development programmes for both individual leaders and organisations.",
        "marks": []
       }
      ]
     },
     {
      "_type": "block",
-     "_key": "k2u",
+     "_key": "umonicae2",
      "style": "normal",
      "markDefs": [],
      "children": [
       {
        "_type": "span",
-       "_key": "k2t",
-       "text": "Monica is certified at PCC level through the International Coaching Federation and uses coaching as one of several methods in her leadership development work.",
+       "_key": "umonicae2s",
+       "text": "Monica combines strong commercial understanding with deep expertise in human behaviour, emotional intelligence and leadership. She is a mental coach and EQ therapist. With more than 2,500 individual coaching conversations, she has solid insight into what promotes and hinders development, performance and collaboration.",
        "marks": []
       }
      ]
     },
     {
      "_type": "block",
-     "_key": "k2w",
+     "_key": "umonicae3",
      "style": "normal",
      "markDefs": [],
      "children": [
       {
        "_type": "span",
-       "_key": "k2v",
-       "text": "Monica is affiliated with Firstrate as an independent senior adviser and works alongside our other specialist teams in recruitment, HR, culture and organisational development.",
+       "_key": "umonicae3s",
+       "text": "She is known for being clear, courageous and warm, with a particular ability to create trust, challenge established thought patterns and turn insight into action. Monica is passionate about developing safe and robust leaders who build strong teams, develop good organisational cultures and create lasting results through people.",
        "marks": []
       }
      ]
@@ -1739,7 +1813,7 @@
   },
   "areasHeading": {
    "no": "Kjernekompetanse:",
-   "en": "At Firstrate, Monica contributes particularly in:"
+   "en": "Core competence:"
   },
   "areas": {
    "no": [
@@ -1749,11 +1823,10 @@
     "Mental trening og emosjonell intelligens"
    ],
    "en": [
-    "Individual leadership development and strategic sparring",
-    "The transition from specialist to leader",
-    "Self-leadership, prioritisation and clear communication",
-    "Leading under pressure, growth and change",
-    "Psychological safety and developing sustainable ways of working"
+    "Leadership and organisational development",
+    "Performance development",
+    "Strategic change processes",
+    "Mental training and emotional intelligence"
    ]
   },
   "contactHeading": {
@@ -4354,8 +4427,8 @@
      "_type": "image",
      "localSrc": "Teamet2.webp",
      "alt": {
-      "no": "Lee Harald Aas",
-      "en": "Lee Harald Aas"
+      "no": "Lee Harald",
+      "en": "Lee Harald"
      },
      "_key": "kc8"
     },
@@ -5360,7 +5433,7 @@
    },
    "lead": {
     "no": "Gode resultater skapes av mennesker. Derfor hjelper vi virksomheter med å finne, tilføre og utvikle lederne og organisasjonene de trenger for å lykkes.",
-    "en": "At Firstrate Consulting, we believe people are the greatest asset in any organisation. That is why it is through people that we add value. We are not a traditional recruitment agency – we are a consultancy – and our services range from recruitment and interim management to leadership development, HR advisory and business development."
+    "en": "Great results are created by people. That is why we help organisations find, bring in and develop the leaders and organisations they need to succeed."
    },
    "paras": {
     "no": [
@@ -5374,9 +5447,14 @@
      "Vi tilfører reell verdi - med ekte mennesker."
     ],
     "en": [
-     "All our advisers share long experience, higher education and a solid leadership background. With us, you meet specialists who understand your challenges because they have held similar roles themselves. Our advisers work closely with leaders and organisations to develop people, build culture and create long-term value.",
-     "We combine strong professional integrity with modern technology. At Firstrate, nothing is left to chance: all our processes are built on research-based methodology and structured to ensure quality at every stage. At the same time, we aim to be a breath of fresh air in an otherwise conservative industry. We challenge convention, think differently and build relationships that last.",
-     "Firstrate Consulting has offices in Stavanger, Fredrikstad, Hønefoss & Oslo, and we are growing. Our vision is to be the consultancy of choice that puts people first, and creates real value for our clients and partners."
+     "Firstrate Consulting is a consultancy in people, organisation and leadership. We support owners, boards and leaders through three core service areas:",
+     "Leadership recruitment: We find leaders with the competence, motivation and drive to deliver that the organisation’s strategy requires.",
+     "Interim management: We bring in experienced leaders who can quickly take responsibility, ensure continuity and create momentum in critical periods.",
+     "Leadership and organisational development: We develop leaders, teams and organisations to strengthen collaboration, leadership and the ability to deliver.",
+     "Our advisers have held demanding leadership roles themselves. We understand what is at stake when a key person is to be hired, when the organisation is changing, or when the strategy is not delivering the desired results. That is why we always see people, culture, strategy and business as a whole.",
+     "We combine practical leadership experience with research-based methods, modern technology and clear advice. We ask the questions that uncover the real need, challenge when necessary and follow the process closely from decision to result.",
+     "Firstrate Consulting has offices in Oslo, Stavanger, Fredrikstad and Hønefoss. Our ambition is to be the preferred partner for organisations that want to create better results through people and leadership.",
+     "We add real value – with real people."
     ]
    }
   },

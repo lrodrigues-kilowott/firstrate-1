@@ -1,7 +1,7 @@
-// Norwegian content update supplied by the client (profiles + About intro). English is intentionally untouched until supplied.
+// Content update supplied by the client (profiles + About intro). Norwegian is the client's text; English is a translation of it (to be reviewed by the client).
 // Applied by build-seed.mjs to the extracted prototype docs, so `npm run seed:import` pushes the same text to Sanity.
 const block = (id, text) => ({ _type: 'block', _key: `u${id}`, style: 'normal', markDefs: [], children: [{ _type: 'span', _key: `u${id}s`, text, marks: [] }] });
-const set = (obj, key, no) => { obj[key] = { ...(obj[key] || {}), no }; };
+const set = (obj, key, no, en) => { obj[key] = { ...(obj[key] || {}), no, ...(en !== undefined ? { en } : {}) }; };
 
 const ABOUT = {
   lead: 'Gode resultater skapes av mennesker. Derfor hjelper vi virksomheter med å finne, tilføre og utvikle lederne og organisasjonene de trenger for å lykkes.',
@@ -17,6 +17,19 @@ const ABOUT = {
   ],
 };
 
+const ABOUT_EN = {
+  lead: 'Great results are created by people. That is why we help organisations find, bring in and develop the leaders and organisations they need to succeed.',
+  paras: [
+    'Firstrate Consulting is a consultancy in people, organisation and leadership. We support owners, boards and leaders through three core service areas:',
+    'Leadership recruitment: We find leaders with the competence, motivation and drive to deliver that the organisation’s strategy requires.',
+    'Interim management: We bring in experienced leaders who can quickly take responsibility, ensure continuity and create momentum in critical periods.',
+    'Leadership and organisational development: We develop leaders, teams and organisations to strengthen collaboration, leadership and the ability to deliver.',
+    'Our advisers have held demanding leadership roles themselves. We understand what is at stake when a key person is to be hired, when the organisation is changing, or when the strategy is not delivering the desired results. That is why we always see people, culture, strategy and business as a whole.',
+    'We combine practical leadership experience with research-based methods, modern technology and clear advice. We ask the questions that uncover the real need, challenge when necessary and follow the process closely from decision to result.',
+    'Firstrate Consulting has offices in Oslo, Stavanger, Fredrikstad and Hønefoss. Our ambition is to be the preferred partner for organisations that want to create better results through people and leadership.',
+    'We add real value – with real people.',
+  ],
+};
 const PEOPLE = {
   'person-mats': {
     role: 'Grunnlegger og daglig leder', homeLoc: ' · Stavanger',
@@ -73,14 +86,99 @@ const PEOPLE = {
   },
 };
 
+const EN = {
+ "person-mats": {
+  "role": "Founder and Managing Director",
+  "areas": [
+   "Executive Search",
+   "Senior leadership recruitment",
+   "Strategic advisory",
+   "Business development"
+  ],
+  "bio": [
+   "Mats Løstegård is the founder and managing director of Firstrate Consulting. He has extensive experience in Executive Search, leadership and senior leadership recruitment, strategic advisory and business development.",
+   "As an experienced business developer, entrepreneur and business leader, Mats combines strong commercial understanding with deep expertise in people, organisation and leadership. He supports owners, boards and senior leaders in one of their most important decisions: identifying and attracting leaders who can turn strategic ambitions into measurable results and long-term value creation.",
+   "Mats established Firstrate Consulting in 2021 with a clear conviction: the greatest asset of a company is the people who work there. On that basis he has built a consultancy that helps clients create real value through genuine human insight.",
+   "His primary field is Executive Search for strategically important leadership positions. He has broad industry experience, with particular insight into energy, industry, technology and growth companies.",
+   "Before establishing Firstrate Consulting, Mats worked with Executive Search for several years. Earlier in his career he was a commercial pilot with SAS and Air Atlanta Icelandic. This multidisciplinary background has given him a calm and analytical approach, a strong international perspective and experience from the USA, Asia and the Middle East.",
+   "Mats holds a bachelor’s degree in international marketing from BI Norwegian Business School, including studies at Fudan University in Shanghai. He also has pilot training from Luftfartsskolen and Hillsboro Aviation in Portland, Oregon. In addition, he is certified by Master People in ability, personality, behaviour and motivation assessments."
+  ]
+ },
+ "person-linda": {
+  "role": "Senior Adviser, Partner, Co-owner and Commercial Lead",
+  "areas": [
+   "Leadership and senior leadership recruitment",
+   "Leadership development",
+   "Commercial strategy",
+   "Business development"
+  ],
+  "bio": [
+   "Linda Lillebø is a senior adviser, partner, co-owner and commercial lead at Firstrate Consulting. She plays a central role in the company’s commercial development while also supporting clients with leadership and senior leadership recruitment, leadership development and strategic business development.",
+   "Linda has broad leadership experience from banking and finance, media, sales and recruitment. Among other roles she has been a bank manager, sales director, senior project manager and managing director. She has led teams, developed new business areas and driven major change and implementation processes. She has also founded and built her own recruitment agency, which has given her valuable experience of the recruitment profession, entrepreneurship and business development.",
+   "She combines a sharp commercial eye with warmth and a genuine interest in the people she meets. Her experience from both leadership and adviser roles means she quickly understands the client’s situation, asks the questions that move the process forward, and sees the connection between strategy, organisation and leadership.",
+   "Linda is known for being clear, energetic and direct, while creating safety and trust. She challenges when necessary, creates momentum and thrives when ambitions are to be turned into concrete results.",
+   "Linda has education in economics and marketing from BI Norwegian Business School. She is certified in Master’s psychometric testing tools for recruitment, and in EASI for mapping behavioural and motivational styles in leadership and team development."
+  ]
+ },
+ "person-lee": {
+  "role": "Senior Adviser",
+  "areas": [
+   "Executive Search",
+   "Talent Acquisition",
+   "Leadership recruitment",
+   "Specialist roles and technology-heavy organisations"
+  ],
+  "bio": [
+   "Lee Harald has more than 14 years of experience in recruitment, Talent Acquisition and operational management. He has helped organisations in both the private and public sectors attract technical and strategic key competence, and specialises in Executive Search for leadership, specialist and technology-heavy roles in complex organisations.",
+   "As a senior adviser at Firstrate Consulting, Lee Harald helps growing companies secure the right competence at strategically important levels. Through targeted searches and close cooperation with management and the board, he contributes to lasting recruitments that strengthen competitiveness and organisational development.",
+   "His way of working combines quality, pace and precision. By getting thoroughly acquainted with the organisation’s strategy, culture and needs, he identifies candidates who can create value from day one and contribute over time."
+  ]
+ },
+ "person-wendy": {
+  "role": "Senior Adviser",
+  "areas": [
+   "Leadership recruitment",
+   "Organisational development",
+   "Change management",
+   "Board composition",
+   "Leadership and team development"
+  ],
+  "bio": [
+   "Wendy Skjellnan has more than 20 years of experience as an adviser in leadership recruitment, organisational development and change management. She has a solid HR background from international companies in industry, retail and staffing, and has supported organisations in both the public and private sectors, including finance, government directorates, health-related fields and construction.",
+   "She has led and advised on organisational development processes linked to acquisitions, downsizing and major restructurings. Wendy also has long experience in developing leaders and teams, individual coaching and leadership advice. Her broad board experience makes her well equipped to help clients put together effective and complementary boards with the right balance of competence and perspectives.",
+   "At Firstrate Consulting, Wendy works with leadership recruitment and development processes that strengthen individuals, teams and organisations. Her long and broad experience from different industries means she can see complex challenges from several perspectives and turn insight into practical progress.",
+   "Wendy is known as an honest, loyal and attentive adviser. She builds strong relationships, creates trust and combines presence with clear advice. Sustainability and diversity are central focus areas in her work, with a particular commitment to getting more women into leadership roles.",
+   "Wendy is a trained psychotherapist from the Norwegian Gestalt Institute University College and has completed several further education programmes. She has also studied administrative subjects and board competence at BI Norwegian Business School and is certified in several recognised assessment and development tools."
+  ]
+ },
+ "person-monica": {
+  "role": "Senior Adviser – Leadership and Organisational Development",
+  "areas": [
+   "Leadership and organisational development",
+   "Performance development",
+   "Strategic change processes",
+   "Mental training and emotional intelligence"
+  ],
+  "bio": [
+   "Monica Drage-Bergli has more than 20 years of experience in management, sales and human development. At Firstrate she supports leaders, leadership teams and organisations with leadership and organisational development, performance development and strategic change processes.",
+   "She has broad operational and commercial leadership experience, with 17 years as a sales director and six years as a managing director. As the founder of Utviklingscoach, she has developed and delivered leadership development programmes for both individual leaders and organisations.",
+   "Monica combines strong commercial understanding with deep expertise in human behaviour, emotional intelligence and leadership. She is a mental coach and EQ therapist. With more than 2,500 individual coaching conversations, she has solid insight into what promotes and hinders development, performance and collaboration.",
+   "She is known for being clear, courageous and warm, with a particular ability to create trust, challenge established thought patterns and turn insight into action. Monica is passionate about developing safe and robust leaders who build strong teams, develop good organisational cultures and create lasting results through people."
+  ]
+ }
+};
+
 export function applyContentUpdates(docs) {
   const about = docs.find(d => d._id === 'page-about');
-  set(about.intro, 'lead', ABOUT.lead); set(about.intro, 'paras', ABOUT.paras);
+  set(about.intro, 'lead', ABOUT.lead, ABOUT_EN.lead); set(about.intro, 'paras', ABOUT.paras, ABOUT_EN.paras);
   for (const [id, u] of Object.entries(PEOPLE)) {
     const p = docs.find(d => d._id === id);
-    set(p, 'homeRole', u.role + u.homeLoc); set(p, 'teamRole', u.role); set(p, 'profileRole', u.role.toUpperCase());
-    set(p, 'bio', u.bio.map((t, i) => block(`${id.slice(7)}${i}`, t)));
-    set(p, 'areasHeading', 'Kjernekompetanse:'); set(p, 'areas', u.areas);
-    if (p.bioHeading) set(p, 'bioHeading', p.bioHeading.no); // heading kept as is
+    const e = EN[id];
+    const locEn = { ' · Stavanger': ' · Stavanger', ' · Oslo og Fredrikstad': ' · Oslo and Fredrikstad', ' · Oslo og Hønefoss': ' · Oslo and Hønefoss', '': '' }[u.homeLoc];
+    set(p, 'homeRole', u.role + u.homeLoc, e.role + locEn); set(p, 'teamRole', u.role, e.role); set(p, 'profileRole', u.role.toUpperCase(), e.role.toUpperCase());
+    set(p, 'bio', u.bio.map((t, i) => block(`${id.slice(7)}${i}`, t)), e.bio.map((t, i) => block(`${id.slice(7)}e${i}`, t)));
+    set(p, 'areasHeading', 'Kjernekompetanse:', 'Core competence:'); set(p, 'areas', u.areas, e.areas);
+    // Lee: surname dropped everywhere, per client
+    if (id === 'person-lee') { set(p, 'name', 'Lee Harald', 'Lee Harald'); set(p.image, 'alt', 'Lee Harald, ' + u.role, 'Lee Harald, ' + e.role); }
   }
 }

@@ -599,8 +599,8 @@
     "lee"
    ],
    "text": {
-    "no": "I Fredrikstad er seniorrådgiver Lee Harald Aas stasjonert, ved siden av Oslo. Han jobber med rekruttering, executive search og talent acquisition for virksomheter i Østfold og Viken. Kontoret holder til i House of Fellows i St. Croix gate.",
-    "en": "Senior adviser Lee Harald Aas is based in Fredrikstad, alongside Oslo. He works on recruitment, executive search and talent acquisition for organisations in Østfold and the surrounding area. The office is in House of Fellows on St. Croix gate."
+    "no": "I Fredrikstad er seniorrådgiver Lee Harald stasjonert, ved siden av Oslo. Han jobber med rekruttering, executive search og talent acquisition for virksomheter i Østfold og Viken. Kontoret holder til i House of Fellows i St. Croix gate.",
+    "en": "Senior adviser Lee Harald is based in Fredrikstad, alongside Oslo. He works on recruitment, executive search and talent acquisition for organisations in Østfold and the surrounding area. The office is in House of Fellows on St. Croix gate."
    },
    "sectors": {
     "no": "TODO(client): sektorer kontoret i Fredrikstad betjener",
@@ -703,7 +703,8 @@
  "people": {
   "mats": {
    "sectors": {
-    "no": "Energi, industri, teknologi og vekstselskaper"
+    "no": "Energi, industri, teknologi og vekstselskaper",
+    "en": "Energy, industry, technology and growth companies"
    }
   },
   "wendy": {

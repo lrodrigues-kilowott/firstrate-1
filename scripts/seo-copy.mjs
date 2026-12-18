@@ -191,7 +191,7 @@ const offices = [
     text: { no: 'Stavanger er hjemmebasen til grunnlegger og daglig leder Mats Løstegård. Herfra jobber han med lederrekruttering, executive search og talent acquisition for virksomheter på Sørvestlandet og ellers i landet. Kontoret ligger i Grenseveien i Sandnes, like ved Stavanger.', en: 'Stavanger is the home base of founder and managing director Mats Løstegård. From here he works on leadership recruitment, executive search and talent acquisition for organisations in south-west Norway and beyond. The office is on Grenseveien in Sandnes, next to Stavanger.' },
     sectors: { no: 'TODO(client): sektorer kontoret i Stavanger betjener', en: 'TODO(client): sectors served by the Stavanger office' } },
   { city: 'Fredrikstad', slug: 'fredrikstad', advisers: ['lee'],
-    text: { no: 'I Fredrikstad er seniorrådgiver Lee Harald Aas stasjonert, ved siden av Oslo. Han jobber med rekruttering, executive search og talent acquisition for virksomheter i Østfold og Viken. Kontoret holder til i House of Fellows i St. Croix gate.', en: 'Senior adviser Lee Harald Aas is based in Fredrikstad, alongside Oslo. He works on recruitment, executive search and talent acquisition for organisations in Østfold and the surrounding area. The office is in House of Fellows on St. Croix gate.' },
+    text: { no: 'I Fredrikstad er seniorrådgiver Lee Harald stasjonert, ved siden av Oslo. Han jobber med rekruttering, executive search og talent acquisition for virksomheter i Østfold og Viken. Kontoret holder til i House of Fellows i St. Croix gate.', en: 'Senior adviser Lee Harald is based in Fredrikstad, alongside Oslo. He works on recruitment, executive search and talent acquisition for organisations in Østfold and the surrounding area. The office is in House of Fellows on St. Croix gate.' },
     sectors: { no: 'TODO(client): sektorer kontoret i Fredrikstad betjener', en: 'TODO(client): sectors served by the Fredrikstad office' } },
   { city: 'Hønefoss', slug: 'honefoss', advisers: ['wendy'],
     text: { no: 'Hønefoss er kontoret til seniorrådgiver Wendy Skjellnan, som også jobber fra Oslo. Hun har over 20 års erfaring og jobber med topplederrekruttering, organisasjonsutvikling og ledelsesutvikling, og stiller med ledelse for leie. Kontoret ligger i HM40 på Hvervenmoveien.', en: 'Hønefoss is the office of senior adviser Wendy Skjellnan, who also works from Oslo. With more than 20 years of experience she works on senior leadership recruitment, organisational development and leadership development, and provides management for hire. The office is in HM40 on Hvervenmoveien.' },
@@ -221,7 +221,7 @@ const ui = {
 
 // People: sectors only where already published in the person's own bio; everything else is a test-only TODO.
 const people = {
-  mats: { sectors: { no: 'Energi, industri, teknologi og vekstselskaper' } },
+  mats: { sectors: { no: 'Energi, industri, teknologi og vekstselskaper', en: 'Energy, industry, technology and growth companies' } },
   wendy: { sectors: { no: 'Finans, direktorater, helse og bygg og anlegg', en: 'Finance, government directorates, health and construction' } },
 };
 

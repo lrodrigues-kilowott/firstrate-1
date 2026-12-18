@@ -326,7 +326,7 @@ const isEmptyAlt = a => !a || (typeof a === 'object' ? !(a.no || a.en) : !String
 import { applyContentUpdates } from './content-updates.mjs';
 applyContentUpdates(docs);
 /* strip undefined, write */
-const strip = v => JSON.parse(JSON.stringify(v).replace(/\s*\\?\([^()"]*[Pp]rototype[^()"]*\)/g, '').replace(/talentaquisition/g, 'talentacquisition'));
+const strip = v => JSON.parse(JSON.stringify(v).replace(/\s*\\?\([^()"]*[Pp]rototype[^()"]*\)/g, '').replace(/talentaquisition/g, 'talentacquisition').replace(/Lee Harald Aas/g, 'Lee Harald'));
 const out = strip(docs);
 out.forEach(d => delete d._key);
 // give array items keys

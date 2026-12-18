@@ -37,8 +37,8 @@ const seo = { title: x(p.seo?.title), description: x(p.seo?.description) };
     {p.buttons && <p style="margin-top:1.75rem" set:html={p.buttons.map((b: any) => `<a href="${linkHref(lang, b)}" class="btn btn--${b.variant}" data-cursor="${x(b.cursor)}" style="margin-top:0${b.variant === 'white' ? ';border:1px solid var(--line)' : ''}">${x(b.label)}</a>`).join(' ')}></p>}
     <div class="pf__meta">
       {myServices.length > 0 && <Fragment><h2>{u.personServices}</h2><ul>{myServices.map((s: any) => <li><a href={serviceUrl(lang, s.slug[lang])}>{s.title[lang]}</a></li>)}</ul></Fragment>}
-      {sectors && <Fragment><h2>{u.personSectors}</h2><ul><li><span>{sectors[lang]}</span></li></ul></Fragment>}
-      {showTodo && !sectors && <Fragment><h2>{u.personSectors}</h2><p class="todo"><mark>TODO(client): sectors for {x(p.name)}</mark></p></Fragment>}
+      {sectors?.[lang] && <Fragment><h2>{u.personSectors}</h2><ul><li><span>{sectors[lang]}</span></li></ul></Fragment>}
+      {showTodo && !sectors?.[lang] && <Fragment><h2>{u.personSectors}</h2><p class="todo"><mark>TODO(client): sectors for {x(p.name)}</mark></p></Fragment>}
       {showTodo && !linkedin && <p class="todo"><mark>TODO(client): LinkedIn URL for {x(p.name)}</mark></p>}
     </div>
     <p class="svc__sub">{x(p.contactHeading)}</p>

@@ -323,6 +323,8 @@ const isEmptyAlt = a => !a || (typeof a === 'object' ? !(a.no || a.en) : !String
     } else fillAlt(v, ctx);
   }
 })(docs, null);
+import { applyContentUpdates } from './content-updates.mjs';
+applyContentUpdates(docs);
 /* strip undefined, write */
 const strip = v => JSON.parse(JSON.stringify(v).replace(/\s*\\?\([^()"]*[Pp]rototype[^()"]*\)/g, '').replace(/talentaquisition/g, 'talentacquisition'));
 const out = strip(docs);

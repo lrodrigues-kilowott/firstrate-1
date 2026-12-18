@@ -584,8 +584,8 @@
     "mats"
    ],
    "text": {
-    "no": "Stavanger er hjemmebasen til grunnlegger Mats Løstegård, partner og CEO. Herfra jobber han med lederrekruttering, executive search og talent acquisition for virksomheter på Sørvestlandet og ellers i landet. Kontoret ligger i Grenseveien i Sandnes, like ved Stavanger.",
-    "en": "Stavanger is the home base of founder Mats Løstegård, partner and CEO. From here he works on leadership recruitment, executive search and talent acquisition for organisations in south-west Norway and beyond. The office is on Grenseveien in Sandnes, next to Stavanger."
+    "no": "Stavanger er hjemmebasen til grunnlegger og daglig leder Mats Løstegård. Herfra jobber han med lederrekruttering, executive search og talent acquisition for virksomheter på Sørvestlandet og ellers i landet. Kontoret ligger i Grenseveien i Sandnes, like ved Stavanger.",
+    "en": "Stavanger is the home base of founder and managing director Mats Løstegård. From here he works on leadership recruitment, executive search and talent acquisition for organisations in south-west Norway and beyond. The office is on Grenseveien in Sandnes, next to Stavanger."
    },
    "sectors": {
     "no": "TODO(client): sektorer kontoret i Stavanger betjener",
@@ -599,8 +599,8 @@
     "lee"
    ],
    "text": {
-    "no": "I Fredrikstad er partner Lee Harald Aas stasjonert, ved siden av Oslo. Han jobber med rekruttering, executive search og talent acquisition for virksomheter i Østfold og Viken. Kontoret holder til i House of Fellows i St. Croix gate.",
-    "en": "Partner Lee Harald Aas is based in Fredrikstad, alongside Oslo. He works on recruitment, executive search and talent acquisition for organisations in Østfold and the surrounding area. The office is in House of Fellows on St. Croix gate."
+    "no": "I Fredrikstad er seniorrådgiver Lee Harald Aas stasjonert, ved siden av Oslo. Han jobber med rekruttering, executive search og talent acquisition for virksomheter i Østfold og Viken. Kontoret holder til i House of Fellows i St. Croix gate.",
+    "en": "Senior adviser Lee Harald Aas is based in Fredrikstad, alongside Oslo. He works on recruitment, executive search and talent acquisition for organisations in Østfold and the surrounding area. The office is in House of Fellows on St. Croix gate."
    },
    "sectors": {
     "no": "TODO(client): sektorer kontoret i Fredrikstad betjener",
@@ -701,6 +701,11 @@
   }
  },
  "people": {
+  "mats": {
+   "sectors": {
+    "no": "Energi, industri, teknologi og vekstselskaper"
+   }
+  },
   "wendy": {
    "sectors": {
     "no": "Finans, direktorater, helse og bygg og anlegg",

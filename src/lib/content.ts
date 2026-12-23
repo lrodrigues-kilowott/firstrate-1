@@ -26,7 +26,7 @@ export async function getContent() {
   // C2: unique, keyword-led titles and descriptions (src/data/seo.json); people get a generated pair
   const P: any = (seoData as any).pages;
   const setSeo = (doc: any, key: string) => { if (doc && P[key]) doc.seo = { title: { no: P[key].no.title, en: P[key].en.title }, description: { no: P[key].no.description, en: P[key].en.description } }; };
-  setSeo(one('servicesPage'), 'services'); setSeo(one('aboutPage'), 'about'); setSeo(one('newsPage'), 'news'); setSeo(one('contactPage'), 'contact'); setSeo(one('privacyPage'), 'privacy');
+  setSeo(one('homePage'), 'home'); setSeo(one('servicesPage'), 'services'); setSeo(one('aboutPage'), 'about'); setSeo(one('newsPage'), 'news'); setSeo(one('contactPage'), 'contact'); setSeo(one('privacyPage'), 'privacy');
   articles.forEach(a => { if (a.slug?.current === 'rekruttering') setSeo(a, 'article-rekruttering'); });
   for (const p of people) {
     const seo: any = { title: {}, description: {} };

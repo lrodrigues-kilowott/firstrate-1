@@ -157,6 +157,10 @@ const services = [
 ];
 
 const pages = {
+  home: {
+    no: { title: 'Executive search og interimledelse | Firstrate', description: 'Firstrate hjelper virksomheter med executive search, interimledere og lederutvikling. Kontorer i Oslo, Stavanger, Fredrikstad og Hønefoss.' },
+    en: { title: 'Executive search and interim management | Firstrate', description: 'Firstrate helps businesses with executive search, interim leaders and leadership development. Offices in Oslo, Stavanger, Fredrikstad and Hønefoss.' },
+  },
   services: {
     no: { title: 'Våre tjenester: executive search og interim | Firstrate', description: 'Executive search, interimledelse, rekruttering, talent acquisition, lederutvikling, organisasjonsutvikling og HR-markedsføring fra Firstrate Consulting.' },
     en: { title: 'Our services: executive search and interim | Firstrate', description: 'Executive search, interim management, recruitment, talent acquisition, leadership development, organisational development and HR marketing from Firstrate.' },

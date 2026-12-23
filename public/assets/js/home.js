@@ -67,19 +67,22 @@
     return;
   }
 
-  gsap.registerPlugin(ScrollTrigger);
   gsap.defaults({ ease: 'expo.out' });
+  root.style.overflow = 'hidden'; // scroll stays locked until the scroll layer (ScrollTrigger + Lenis) is ready
 
-  /* ---------------- Lenis smooth scroll ---------------- */
-  let lenis = null;
-  if (typeof Lenis !== 'undefined') {
-    lenis = new Lenis({ duration: 1.15, smoothWheel: true, easing: t => 1 - Math.pow(1 - t, 4) });
-    window.__lenis = lenis;
-    lenis.on('scroll', e => { ScrollTrigger.update(); onScroll(e.scroll); });
-    gsap.ticker.add(t => lenis.raf(t * 1000));
-    gsap.ticker.lagSmoothing(0);
-    lenis.stop();
-  } else addEventListener('scroll', () => onScroll(scrollY), { passive: true });
+  /* ---------------- Lenis smooth scroll (created in initScenes, once the scroll layer has loaded) ---------------- */
+  let lenis = null, loaderDone = false;
+  const startLenis = () => {
+    if (typeof Lenis !== 'undefined') {
+      lenis = new Lenis({ duration: 1.15, smoothWheel: true, easing: t => 1 - Math.pow(1 - t, 4) });
+      window.__lenis = lenis;
+      lenis.on('scroll', e => { ScrollTrigger.update(); onScroll(e.scroll); });
+      gsap.ticker.add(t => lenis.raf(t * 1000));
+      gsap.ticker.lagSmoothing(0);
+      if (!loaderDone) lenis.stop();
+    } else addEventListener('scroll', () => onScroll(scrollY), { passive: true });
+    root.style.overflow = '';
+  };
 
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
     const id = a.getAttribute('href'); if (id.length < 2) return;
@@ -118,11 +121,17 @@
   loadTl.to('.loader__bar i', { scaleX: 1, duration: 1.1, ease: 'power2.inOut' })
     .to('.loader img', { opacity: 0, y: -10, duration: .4 }, '-=.1')
     .to('.loader', { yPercent: -100, duration: 1.1, ease: 'expo.inOut' }, '-=.15')
-    .add(() => { $('.loader').style.display = 'none'; lenis && lenis.start(); })
+    .add(() => { $('.loader').style.display = 'none'; loaderDone = true; lenis && lenis.start(); })
     .to('.hero2', { scale: 1, duration: 2.2, ease: 'expo.out' }, '-=.9')
     .to('.hero2__l > span', { yPercent: 0, duration: 1.4, stagger: .12 }, '-=2')
     .to('.hero2__sub', { opacity: .9, y: 0, duration: 1.1 }, '-=1')
     .to(['.nav', '.badge'], { opacity: 1, y: 0, duration: 1, stagger: .1 }, '-=.9');
+
+  /* Everything below needs ScrollTrigger and Lenis. Those two scripts (and the scene set-up, which is the heaviest work on the page)
+     are loaded only after the loader and the hero intro have started, so the first paint and the hero text are not held up behind them. */
+  const initScenes = () => {
+  gsap.registerPlugin(ScrollTrigger);
+  startLenis();
 
   /* =====================================================================
      OPENING SCROLL (v4 reference): the colour field dissolves into cream,
@@ -371,8 +380,23 @@
   ['services', 'match', 'moments', 'people'].forEach(id => ScrollTrigger.create({ trigger: '#' + id, start: 'top 50%', end: 'bottom 50%',
     onToggle: s => { const a = $(`.nav__links a[href="#${id}"]`); a && a.classList.toggle('is-active', s.isActive); } }));
 
-  addEventListener('load', () => ScrollTrigger.refresh());
+  ScrollTrigger.refresh();
   document.fonts.ready.then(() => ScrollTrigger.refresh());
+  };
+
+  const V = (document.currentScript && new URL(document.currentScript.src).search) || '';
+  const loadJs = src => new Promise(res => { const el = document.createElement('script'); el.src = src + V; el.onload = el.onerror = res; document.body.appendChild(el); });
+  const boot = () => Promise.all([loadJs('/assets/vendor/ScrollTrigger.min.js'), loadJs('/assets/vendor/lenis.min.js')]).then(() => {
+    if (typeof ScrollTrigger === 'undefined') { root.style.overflow = ''; addEventListener('scroll', () => onScroll(scrollY), { passive: true }); return; }
+    initScenes();
+    // deep link (e.g. /#contact): the browser scrolled before the pinned scenes existed, so go to the target again now the layout is final
+    if (location.hash.length > 1) {
+      let t = null; try { t = $(location.hash); } catch (e) {}
+      if (t) requestAnimationFrame(() => { ScrollTrigger.refresh(); lenis && lenis.resize(); lenis ? lenis.scrollTo(t, { immediate: true, force: true }) : t.scrollIntoView(); });
+    }
+  });
+  // deep links need the scenes straight away; otherwise wait until the hero text is on its way in
+  (window.__frHash || location.hash) ? boot() : gsap.delayedCall(2.4, boot);
 
 })();
 

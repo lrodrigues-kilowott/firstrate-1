@@ -84,6 +84,8 @@ const logoHref = isHome ? '#top' : home;
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 {isHome && <link rel="preconnect" href="https://videos.pexels.com" />}
+{isHome && <link rel="prefetch" as="script" href={`/assets/vendor/ScrollTrigger.min.js?v=${V}`}>}
+{isHome && <link rel="prefetch" as="script" href={`/assets/vendor/lenis.min.js?v=${V}`}>}
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap" rel="stylesheet">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
@@ -167,9 +169,9 @@ const logoHref = isHome ? '#top' : home;
 <script is:inline src={`/assets/js/cookie.js?v=${V}`}></script>
 <script is:inline src={`/assets/js/form.js?v=${V}`}></script>
 <script is:inline src={`/assets/vendor/gsap.min.js?v=${V}`}></script>
-<script is:inline src={`/assets/vendor/ScrollTrigger.min.js?v=${V}`}></script>
+{!isHome && <script is:inline src={`/assets/vendor/ScrollTrigger.min.js?v=${V}`}></script>}
 {!isHome && <script is:inline src={`/assets/vendor/SplitText.min.js?v=${V}`}></script>}
-<script is:inline src={`/assets/vendor/lenis.min.js?v=${V}`}></script>
+{!isHome && <script is:inline src={`/assets/vendor/lenis.min.js?v=${V}`}></script>}
 <slot name="scripts" />
 {isHome ? <script is:inline src={`/assets/js/home.js?v=${V}`}></script> : <script is:inline src={`/assets/js/site.js?v=${V}`}></script>}
 </body>

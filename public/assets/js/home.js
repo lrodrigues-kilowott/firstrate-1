@@ -395,8 +395,8 @@
       if (t) requestAnimationFrame(() => { ScrollTrigger.refresh(); lenis && lenis.resize(); lenis ? lenis.scrollTo(t, { immediate: true, force: true }) : t.scrollIntoView(); });
     }
   });
-  // deep links need the scenes straight away; otherwise wait until the hero text is on its way in
-  (window.__frHash || location.hash) ? boot() : gsap.delayedCall(2.4, boot);
+  // deep links need the scenes straight away; otherwise start while the loader bar is still filling, so the scenes are ready when the loader leaves
+  (window.__frHash || location.hash) ? boot() : gsap.delayedCall(1.4, boot);
 
 })();
 

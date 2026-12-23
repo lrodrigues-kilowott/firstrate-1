@@ -19,6 +19,7 @@ interface Props {
   noindex?: boolean;                         // 404: no canonical/hreflang, always noindex
   offices?: boolean;                         // include the four office nodes in the JSON-LD graph
 }
+const V = (process.env.VERCEL_GIT_COMMIT_SHA || '').slice(0, 8) || String(Date.now());
 const { lang, kind, page, seo, altUrls, current, marquee = true, ogImage = '/assets/og/default.jpg', crumbs, schema = [], noindex = false } = Astro.props;
 const c = await getContent();
 const S = c.settings;
@@ -84,15 +85,18 @@ const logoHref = isHome ? '#top' : home;
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 {isHome && <link rel="preconnect" href="https://videos.pexels.com" />}
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/fluid.css">
-<link rel="stylesheet" href="/assets/css/main.css">
-<link rel="stylesheet" href="/assets/css/extra.css">
-<link rel="stylesheet" href="/assets/css/home-chain.css">
-<link rel="stylesheet" href="/assets/css/misc.css">
-<link rel="stylesheet" href="/assets/css/cookie.css">
-<link rel="stylesheet" href="/assets/css/seo.css">
-{isHome && <link rel="stylesheet" href="/assets/css/home-moments.css">}
-{isHome && <link rel="stylesheet" href="/assets/css/home-extra.css">}
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href={`/assets/css/fluid.css?v=${V}`}>
+<link rel="stylesheet" href={`/assets/css/main.css?v=${V}`}>
+<link rel="stylesheet" href={`/assets/css/extra.css?v=${V}`}>
+<link rel="stylesheet" href={`/assets/css/home-chain.css?v=${V}`}>
+<link rel="stylesheet" href={`/assets/css/misc.css?v=${V}`}>
+<link rel="stylesheet" href={`/assets/css/cookie.css?v=${V}`}>
+<link rel="stylesheet" href={`/assets/css/seo.css?v=${V}`}>
+{isHome && <link rel="stylesheet" href={`/assets/css/home-moments.css?v=${V}`}>}
+{isHome && <link rel="stylesheet" href={`/assets/css/home-extra.css?v=${V}`}>}
 <script type="application/ld+json" set:html={jsonld}></script>
 <slot name="head" />
 </head>
@@ -159,14 +163,14 @@ const logoHref = isHome ? '#top' : home;
   <p>{cookieText.text} <a href={pageUrl(lang, 'privacy', 's4')}>{cookieText.more}</a></p>
   <div class="cookie__btns"><button type="button" data-cookie="decline">{cookieText.decline}</button><button type="button" data-cookie="accept">{cookieText.accept}</button></div>
 </div>
-<script is:inline src="/assets/js/analytics.js"></script>
-<script is:inline src="/assets/js/cookie.js"></script>
-<script is:inline src="/assets/js/form.js"></script>
-<script is:inline src="/assets/vendor/gsap.min.js"></script>
-<script is:inline src="/assets/vendor/ScrollTrigger.min.js"></script>
-{!isHome && <script is:inline src="/assets/vendor/SplitText.min.js"></script>}
-<script is:inline src="/assets/vendor/lenis.min.js"></script>
+<script is:inline src={`/assets/js/analytics.js?v=${V}`}></script>
+<script is:inline src={`/assets/js/cookie.js?v=${V}`}></script>
+<script is:inline src={`/assets/js/form.js?v=${V}`}></script>
+<script is:inline src={`/assets/vendor/gsap.min.js?v=${V}`}></script>
+<script is:inline src={`/assets/vendor/ScrollTrigger.min.js?v=${V}`}></script>
+{!isHome && <script is:inline src={`/assets/vendor/SplitText.min.js?v=${V}`}></script>}
+<script is:inline src={`/assets/vendor/lenis.min.js?v=${V}`}></script>
 <slot name="scripts" />
-{isHome ? <script is:inline src={`/assets/js/home.js${IS_PRODUCTION ? "" : "?v=" + Date.now()}`}></script> : <script is:inline src={`/assets/js/site.js${IS_PRODUCTION ? "" : "?v=" + Date.now()}`}></script>}
+{isHome ? <script is:inline src={`/assets/js/home.js?v=${V}`}></script> : <script is:inline src={`/assets/js/site.js?v=${V}`}></script>}
 </body>
 </html>
